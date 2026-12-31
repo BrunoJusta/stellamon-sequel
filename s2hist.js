@@ -417,6 +417,40 @@ const StellaLink=(()=>{
   if(night&&a%2===0)return high?'Aurora':'Shooting stars';
   return ['Clear','Breeze',high?'Snow':'Rain','Clear',high?'Mist':'Rain','Thunder','Clear'][a]
  }
+ // Only ring in free exploration. Declined calls stay in the log.
+ const contacts=[
+  ['rita','Rita',()=>J.fl.fg0>=3,'Did it know your voice?',['It did.','It took a while.'],['I knew it. I kept saying your name to the kettle while you were away.','You gave it time. That matters more than getting there first.']],
+  ['andre','André',()=>J.ins>=1,'First badge! Do you still polish them on your sleeve?',['Every time.','I have a case now.'],['Good. Mine still has a bit of your shirt stuck in it.','A CASE? You have changed, Justa. I am telling Gran.']],
+  ['aurora','Dona Aurora',()=>J.fl.via,'I heard the square singing. Did you go to the fountain?',['I did.','Not yet.'],['Your father always said the echo was the best singer in town.','Bring an old friend. Stand by the south edge and listen.']],
+  ['edgar','Edgar',()=>J.vi.geres,'I can barely hear you over the falls. Which way are you heading?',['West','East'],['Look for blue stone beside the western pool. There is a way in.','Take a Water partner to the reservoir. The bell is still down there.']],
+  ['francisca','Francisca',()=>J.fl.fim2,'I have a very serious League question. Rematch?',['Absolutely!','Give me a minute.'],['YES! I have already ironed the skirt!','Fine. One minute. I am counting VERY slowly.']]
+ ];
+ let ringing=false;
+ async function call(c,incoming){
+  if(ringing||CUT.on||BAT)return;
+  ringing=true;const [key,name,,line,choices,answers]=c;
+  const log=J.linkCalls??={};MUNDO.pausa(1);
+  try{
+   if(incoming){
+    log[key]='missed';J.lastRing=J.tp||0;
+    som.notaMemoria?.(659,.23);
+    if(await fala('StellaLink',name+' is calling.',{esc:['Answer','Call back later']})!==0)return
+   }
+   const reply=await fala(name,line,{esc:choices});
+   if(reply===0||reply===1){await fala(name,answers[reply]);log[key]='answered'}
+  }finally{ringing=false;MUNDO.pausa(0);grava()}
+ }
+ function ring(){
+  if(!J.s2||ringing||CUT.on||BAT||topoP()||MAPA.dentro||!J.fl.s2a||J.fl.fg0!==3||J.fl.calada||MUNDO.mt||MUNDO.jg.v>0||J.tp-(J.lastRing??-90)<90)return;
+  const pending=contacts.find(([key,,ready])=>!J.linkCalls?.[key]&&ready());
+  if(pending)void call(pending,true)
+ }
+ // Regional visitors never replace ordinary species or occupy a water tile.
+ const visitors={Rain:[85,87],Thunder:[72,25],Breeze:[47,16],Mist:[60,58],Snow:[126,184],Aurora:[170,61],'Shooting stars':[92,54]};
+ function visitor(m,wx=forecast(m)){
+  if(!J.s2||m.dentro||!visitors[wx]||!m.erva.some(e=>!e.ag))return;
+  return visitors[wx].find(n=>!m.erva.some(e=>TAB[e.tab]?.some(row=>row[0]===n)))
+ }
  function sky(m){
   if(m.dentro)return;
   let clock=0,wx='',aura=null;
@@ -503,7 +537,12 @@ const StellaLink=(()=>{
   new Tela({sel:'friend',html(s){
    const p=buddy(),f=forecast(MAPA),a=J.stellaPhotos||[];
    const msg=inbox();let title=MAPA.nome,body=['Morning','Afternoon','Evening','Night'][phase()]+' · '+f+(MAPA.dentro?'':' → '+forecast(MAPA,1));
-   let rows=[['friend','Partner'],['news','Messages'],['memory','Memories · '+memories().length+'/6'],['snap','Take photo'],['album','Album · '+a.length+'/6'],['pin',J.stellaPin?.id===MAPA.id?'Clear marker':'Mark this spot']];
+   let rows=[['friend','Partner'],['calls','Calls'+(Object.values(J.linkCalls||{}).includes('missed')?' •':'')],['news','Messages'],['memory','Memories · '+memories().length+'/6'],['snap','Take photo'],['album','Album · '+a.length+'/6'],['pin',J.stellaPin?.id===MAPA.id?'Clear marker':'Mark this spot']];
+   if(page==='home'&&J.fl.fg0===3&&J.lastWeatherCatch!==Math.floor(J.tp/90)&&visitor(MAPA))body+=' · Rare visitor in the grass';
+   if(page==='calls'){
+    title='Calls';rows=contacts.filter(([key])=>J.linkCalls?.[key]).map(([key,name])=>['dial_'+key,name+(J.linkCalls[key]==='missed'?' · Missed':'')]);
+    body=rows.length?'Choose a contact to call back.':'No calls yet.'
+   }
    if(page==='friend'){title=p?NOM(p):'Team';body=p?'Bond '+(p.bond||0)+'/100 · Loves '+(p.n%2?'head pats':'tea'):'No active partner';rows=[['pet','Head pat'],['tea','Share tea × '+(J.it.cha||0)]]}
    if(page==='news'){title='Messages';body=msg.map(([n,t])=>n+' — '+t).join('\n');rows=[]}
    if(page==='memory'){title='Reunions';body=memories().join('\n')||'Call the first one by name.';rows=[]}
@@ -514,12 +553,16 @@ const StellaLink=(()=>{
    return fnd()+topo('StellaLink','sparkle')+voltarB()+'<section style="position:absolute;top:15%;left:10%;width:80%;text-align:center"><strong style="font-size:32px">'+esc(title)+'</strong><div style="font-size:21px;white-space:pre-line;margin:12px auto 22px">'+esc(body)+'</div>'+(typeof pic==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(pic)?'<img style="max-height:'+H*.32+'px;max-width:85%" src="'+pic+'">':'')+'<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:720px;margin:auto">'+rows.map(([k,t])=>'<button data-a="'+k+'" style="border-radius:16px;text-align:center;padding:18px 4px;font-size:21px;background:'+(k===s?'#ffcd58;color:#132649':'#173766')+'">'+esc(t)+'</button>').join('')+'</div></section>'
   },volta(){if(page==='home')this.fecha();else{page='home';this.sel='friend';this.pinta()}},
   async on(k){
+   if(k.startsWith('dial_')){
+    const c=contacts.find(([key])=>'dial_'+key===k);
+    if(c&&J.linkCalls?.[c[0]]){await call(c,false);this.pinta()}return
+   }
    if(k==='snap')snap();
    else if(k==='pin'){J.stellaPin=J.stellaPin?.id===MAPA.id?null:{id:MAPA.id,name:MAPA.nome,x:MUNDO.jg.x,z:MUNDO.jg.z};grava()}
    else if(k==='next')photo=(photo+1)%J.stellaPhotos.length;
    else if(k==='erase'){J.stellaPhotos.splice(photo,1);photo=0;page='album';this.sel='next';grava()}
    else if(k==='pet'||k==='tea'){this.fecha();parent.fecha();if(topoP()?.el.classList.contains('men'))topoP().volta();return timeTogether(k)}
-   else {page=k;this.sel=({friend:'pet',album:'next',delete:'album'})[k]||'volta'}
+   else {page=k;this.sel=({calls:'dial_'+contacts.find(([key])=>J.linkCalls?.[key])?.[0],friend:'pet',album:'next',delete:'album'})[k]||'volta'}
    this.pinta()
   }})
  }
@@ -668,5 +711,5 @@ const StellaLink=(()=>{
    return m.acaba()
   };GENTE[id]=()=>[]
  }
- return {open,forecast}
+ return {open,forecast,ring,visitor}
 })();
