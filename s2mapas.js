@@ -23,12 +23,12 @@ const ordem=M.ordem=(m,k,PT,ord,o={})=>{m['_'+k]=0;PT.forEach(([x,z,n],i)=>{cons
 const roda3=(m,x,z,i,c='#8a5a34')=>{const g=m.g;cx(.24,1.1,.24,cor('#7a7268'),x,.55,z-.2,g);const t=mesh(new T.TorusGeometry(.42,.06,8,20),cor(c),x,1.15,z-.02,g);for(let k=0;k<3;k++){const b=cx(.8,.06,.06,cor(c),x,1.15,z-.02,g);b.rotation.z=k*PI/3}m.roda(x,z-.2,.35,1.2)};
 const lamp=(m,x,z,c='#ffd36b')=>{cx(.3,1,.3,cor('#4a4250'),x,.5,z,m.g);m.roda(x,z,.34,1.2);const e=mesh(new T.SphereGeometry(.24,14,10),new T.MeshBasicMaterial({color:c}),x,1.25,z,m.g);e.userData.vivo=1;return e};
 /* 1. Verdana: as três comportas da levada */
-gin('gV',{nome:'Verdana Gym',par:'#dff0d8',piso:'laje',cor:'#3f8a5a',tapete:'#3f9fc4',sai:['verdana',11.8,-7.6],grades:[[3,()=>f_().gV1],[-6,vence('gv_t1','gv_t2')]],
+gin('gV',{nome:'Verdana Gym',par:'#dff0d8',piso:'laje',cor:'#3f8a5a',tapete:'#3f9fc4',sai:['verdana',5.3,11],grades:[[3,()=>f_().gV1],[-6,vence('gv_t1','gv_t2')]],
  deco(m){const g=m.g;for(const s of[-1,1]){cx(.9,.5,26,cor('#b9b2a4'),s*6.2,.25,0,g);cx(.5,.06,26,matAgua('#4fb8d8'),s*6.2,.5,0,g);m.bloco(s*6.2-.5,-13,s*6.2+.5,13,.6);for(let i=0;i<7;i++){const z=-11+i*3.6;for(let j=0;j<4;j++)mesh(new T.IcosahedronGeometry(.2+Math.sin(i+j)*.05,0),cor(['#e2456b','#f2b61e','#fff3dc','#a45ad0'][(i+j)%4]),s*(5.3+j*.16),.35+j*.12,z+j*.2,g)}}
   ordem(m,'gV1',[[-3.6,7.4,'Cloud'],[0,7.4,'Fern'],[3.6,7.4,'Sea']],[0,1,2],{faz:roda3,fim:'The water runs down from the clouds, through the ferns, all the way to the sea. The gate swings open.',erro:'The water backs up and drips on your shoes. Start again.'});
   m.placas.push({x:-3.6,z:8.9,t:'First wheel. A cloud is painted on it.'},{x:3.6,z:8.9,t:'Third wheel. A wave is painted on it.'});m.placa(-5,11.6,'How to run a levada: water starts where the clouds are, waters the ferns, and ends in the sea. Turn the wheels in that order.')}});
 /* 2. Algaria: cinco candeeiros, cada um mexe nos vizinhos */
-gin('gA',{nome:'Algaria Gym',par:'#fff3d0',piso:'xad',cor:'#e0a50c',tapete:'#ffcf3a',sai:['algaria',13.8,-7.6],grades:[[3,()=>f_().gA1],[-6,vence('ga_t1','ga_t2')]],
+gin('gA',{nome:'Algaria Gym',par:'#fff3d0',piso:'xad',cor:'#e0a50c',tapete:'#ffcf3a',sai:['algaria',3.9,-2.9],grades:[[3,()=>f_().gA1],[-6,vence('ga_t1','ga_t2')]],
  deco(m){const L=[0,0,0,0,0],E=[];const pinta=()=>E.forEach((e,i)=>e.material.color.set(L[i]||f_().gA1?'#fff1a0':'#5a5446'));for(let i=0;i<5;i++){const x=-5+i*2.5,z=7;E.push(lamp(m,x,z,'#5a5446'));m.ativ.push({x,z:z+.3,verbo:'Switch',f:async()=>{const f=f_();if(f.gA1)return fala('','All five are lit. It hums a little.');for(const j of[i-1,i,i+1])if(j>=0&&j<5)L[j]^=1;som.fx('Electric');pinta();if(L.every(v=>v)){f.gA1=1;pinta();som.fx('porta');await fala('','Five lamps, all awake. The gate opens with a small, satisfied click.');grava()}}})}pinta();
   m.placa(-5,11.6,'Every lamp is wired to the ones beside it. Light all five and come in. Do not lick anything.');for(const s of[-1,1])for(let i=0;i<5;i++){cx(1.1,.08,1.6,cor('#24457a',{metalness:.5,roughness:.25}),s*6,1,-10+i*3,m.g).rotation.z=-s*.5;m.bloco(s*6-.6,-10.8+i*3,s*6+.6,-9.2+i*3,1)}}});
 /* 3. Aveira: o vento empurra-te para trás; os mastros abrigam */
@@ -61,14 +61,14 @@ gin('gC',{nome:'Compostella Gym',par:'#8f8a9a',piso:'laje',cor:'#7a5bb5',tapete:
   PT.forEach(([x,z],i)=>m.ativ.push({x,z:z+.3,verbo:'Touch',f:async()=>{if(f_().gC1)return fala('','Lit. It won\'t go out now.');if(!m.seqC)return fala('','A cold candle. There\'s a small bell by the door.');if(m.seqC[at]==i){at++;acende(i,'#fff2c0');if(at==m.seqC.length){f_().gC1=1;som.fx('porta');await fala('','Four steps, in the same order. The procession lets you through.');grava()}}else{at=0;som.fx('nao');await fala('','The flame bends away from you. Ring the bell and watch again.')}}}));
   m.placa(-5.4,12,'They walk at night and they never look back. Watch where they step, then step there.')}});
 /* 8. Nove Ilhas: sem truques, três combates seguidos */
-gin('gN',{nome:'Crater Gym',par:'#5a4a48',piso:'barro',cor:'#e07a2a',tapete:'#3a2a2a',d:36,sai:['nineisles',10.1,-7.6],grades:[[7,vence('gn_t1')],[0,vence('gn_t2')],[-8,vence('gn_t3')]],
+gin('gN',{nome:'Crater Gym',par:'#5a4a48',piso:'barro',cor:'#e07a2a',tapete:'#3a2a2a',d:36,sai:['nineisles',4.5,-2.3],grades:[[7,vence('gn_t1')],[0,vence('gn_t2')],[-8,vence('gn_t3')]],
  deco(m){const g=m.g;for(const s of[-1,1])for(let i=0;i<8;i++){const z=-14+i*4,e=mesh(new T.IcosahedronGeometry(1.1,1),cor('#3a3436',{roughness:1}),s*6.4,.4,z,g);m.roda(s*6.4,z,1,1.4);mesh(new T.CylinderGeometry(.5,.6,.12,14),std({color:'#ff7a2a',emissive:'#ff5a10',emissiveIntensity:1}),s*6.1,.9,z,g)}m.sinc.push(()=>{if(Math.random()<.35)part((Math.random()<.5?-1:1)*(5.6+Math.random()),.9,-14+Math.random()*28,{vy:1.4,f:6,s:.4,s1:1.3,c:'#e8dcd4',v:1.6,a:.4})});m.placa(-5,15,'Crater Gym. No riddles. The ground is hot, the wind is loud, and there are three of us before the Keeper.')}});
 
 /* ---- acrescentos às terras antigas ---- */
-M.EX.verdana=m=>{casaGin(m,13,-11,'gV',0,{cor:'#3f8a5a'});m.placa(9.6,-7.6,'Verdana Gym. Keeper Jacinta. "Wipe your feet. Then wipe them again."')};
-M.EX.algaria=m=>{casaGin(m,15,-11,'gA',1,{cor:'#e0a50c'});m.placa(11.6,-7.6,'Algaria Gym. Keeper Leandro. "Bring your own shade."')};
+M.EX.verdana=m=>{m.erva=m.erva.filter(e=>!(e.x0==4.6&&e.z0==9));casaGin(m,6.4,7.4,'gV',0,{w:5,cor:'#3f8a5a'});m.cam(ret(1.4,10,6.2,11.4),'calc');m.placa(3,11.8,'Verdana Gym. Keeper Jacinta. "Wipe your feet. Then wipe them again."')};
+M.EX.algaria=m=>{casaGin(m,4.9,-6.6,'gA',1,{w:4.4,cor:'#e0a50c'});m.cam(ret(3.1,-3,4.7,1),'pedra');m.placa(2.4,-2.6,'Algaria Gym. Keeper Leandro. "Bring your own shade."')};
 M.EX.aveira=m=>{casaGin(m,7,-.6,'gE',2,{w:4.6,d:3.4,cor:'#5b95ea'});m.placa(4,2,'Aveira Gym. Keeper Marisol. "If your hat is gone, it was a good hat."')};
-M.EX.nineisles=m=>{casaGin(m,11.3,-11,'gN',7,{cor:'#e07a2a',parede:'#e8e0d8',telh:'#3a3436'});m.placa(8,-7.6,'Crater Gym. Keeper Vulcana. "Knock loudly. The mountain is louder."')};
+M.EX.nineisles=m=>{casaGin(m,5.5,-6,'gN',7,{w:4.4,cor:'#e07a2a',parede:'#e8e0d8',telh:'#3a3436'});m.cam(ret(3.7,-2.6,5.3,1),'terra');m.placa(2.6,-2.2,'Crater Gym. Keeper Vulcana. "Knock loudly. The mountain is louder."')};
 /* as portas do castelo de Vimara e da universidade de Ribera dão para os ginásios */
 const troca=(id,de,para,sx,sz)=>{const a=MAPAS[id];MAPAS[id]=()=>{const m=a();for(const p of m.portas){let q;try{q=p.m}catch(e){}if(q==de)Object.assign(p,{m:para,sx,sz})}return m}};
 troca('vimara','casteloV','gM',0,11.6);
