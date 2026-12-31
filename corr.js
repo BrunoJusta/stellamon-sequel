@@ -1,0 +1,3 @@
+const L=['###sss###','#s.>>>v.#','#^#..#v##','#^<s..>>#','#.#^#.#v#','#..^<<.s#','##.#s^#.#','#v<<.^..#','#v#.##^<#','#>>s..#^#','#.#.s.>^#','#s....#s#','###sss###'];
+const S={'>':[1,0],'<':[-1,0],'^':[0,-1],'v':[0,1]},T=(i,j)=>L[j]?.[i]??' ';const f=(a,b)=>{let n=0;while(S[T(a,b)]&&n++<60){const[x,y]=S[T(a,b)];if(T(a+x,b+y)=='#')break;a+=x;b+=y}return n>=60?null:[a,b]};
+const V={},F=[[[4,12],0]];V[[4,12]]=1;while(F.length){const[[i,j],p]=F.shift();if(j==0){console.log('ok',p);process.exit()}for(const[x,y]of Object.values(S)){const c=T(i+x,j+y);if(c=='#'||c==' ')continue;const q=f(i+x,j+y);if(!q||V[q])continue;V[q]=1;F.push([q,p+1])}}console.log('sem solução',Object.keys(V).length)
