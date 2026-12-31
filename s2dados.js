@@ -42,7 +42,7 @@ r9:T(`
 914|Miller Anselmo|The wind's been doing all the work for ten years. I'm bored out of my mind.|Finally. Exercise.|If you see a mill turning the wrong way, wave. That's my cousin.
 915|Student Iria|I transferred here to study the walls. The walls are very good listeners.|They heard that.|I told a wall a secret and it echoed. We're not speaking.
 913|Baker Tomásia|I'm carrying forty loaves and I'm in a hurry, so be quick about it!|Quick enough. Take the crumbs.|Brites runs the ovens at the League now. She sends the burnt ones back with notes.
-907|Snuffer|You're the one from the island. He said you'd come. He said to be gentle.|I was gentle. You weren't.|We don't take them. We only take the waiting.
+907|Snuffer|You're the one from the island. She said you'd come. She said to be gentle.|I was gentle. You weren't.|We don't take them. We only take the waiting.
 912|Lass Noa|I can hold my breath the whole way through a battle! Watch!|HAAAAH. Okay. I couldn't.|I saw purple. It was nice.`),
 r8:T(`
 908|Surfer Kai|The big waves come in winter. You'll do until then.|Wiped out. Classic.|Biggest one last year was as tall as the lighthouse. The lighthouse didn't like it.
@@ -55,7 +55,7 @@ r7:T(`
 915|Botanist Eulália|Nine kinds of fern and you've stepped on six of them.|Now it's seven.|The purple ones hum if you're nice to them. I'm rarely nice to them.
 912|Lass Íris|I'm not lost! I'm exploring in a circle!|You found me. Again.|I've passed this tree eleven times. We're friends.
 914|Charcoal Burner Elói|Smoke goes up, trouble comes down. Which one are you?|Trouble. Knew it.|I saw people in grey carry a lantern through here. It was full, and it was crying.
-907|Snuffer|He sat with my mother on her last night. Nobody else came. So I don't care what you think of him.|I still don't care.|He held her hand. Then he held her Stellamon's paw, and it stopped shaking. Tell me that's evil.`),
+907|Snuffer|She sat with my mother on her last night. Nobody else came. So I don't care what you think of her.|I still don't care.|She held her hand. Then she held her Stellamon's paw, and it stopped shaking. Tell me that's evil.`),
 r6:T(`
 914|Raftsman Eliseu|The river does the walking. I just complain.|The river saw that.|Downstream is easy. It's coming home that takes a pole.
 913|Slate Cutter Noémia|One tap and it splits clean. One tap. Ready?|Clean as you like.|Every roof in Piodela is mine. If it rains on you, it's personal.
@@ -92,7 +92,7 @@ vm:T(`
 914|Wall Walker Damião|One foot in one valley, one foot in the other. I'm undefeated in both.|Defeated in both.|If the fog comes down, stand still. It gets bored.
 913|Herb Picker Quitéria|This one cures headaches. This one causes them. I mix them up on purpose.|My own medicine.|Don't lick your fingers until Monsara.
 908|Pilgrim Gaspara|I'm walking to Compostella. Then I'm walking back. People forget about that part.|I'll sit for a bit.|The shell's for drinking. And for showing off.
-907|Snuffer|We're nearly finished. A few more, and nobody in Stella will ever have to wait again.|Nearly. We were so nearly.|He says it's like snow. Quiet, and then even quieter.`),
+907|Snuffer|We're nearly finished. A few more, and nobody in Stella will ever have to wait again.|Nearly. We were so nearly.|She says it's like snow. Quiet, and then even quieter.`),
 ge:T(`
 914|Granary Guard Xisto|Forty granaries, one key, and I've lost it. So nobody passes.|You could've said you weren't here for the maize.|It was in my hat. It's always in my hat.
 915|Ranger Student Lia|I'm supposed to count everything that lives here. You're number nine hundred and three.|I've lost my place.|One. Two. Three. It's fine. I have all summer.
@@ -103,7 +103,7 @@ ga:T(`
 914|Bagpiper Brais|I'll play you in, I'll play you out! Same song both times!|That was the sad version.|It's the same song. You just heard it differently.
 913|Shell Seller Sabela|Everyone takes a shell home. Nobody asks the shell.|It says you win.|It says that to everybody.
 911|Youngster Antón|My gran says there's a line of lights that walks at night! I'm not scared! Are you?|I'm a bit scared.|You hold the candle, then you can't put it down. That's what gran says. Don't take any candles.
-907|Snuffer|I came all this way so that mine would forget me. It got here before I did. It was waiting at the gate.|What was I supposed to do? It was wagging.|It's asleep on my coat. I haven't told him.
+907|Snuffer|I came all this way so that mine would forget me. It got here before I did. It was waiting at the gate.|What was I supposed to do? It was wagging.|It's asleep on my coat. I haven't told her.
 915|Scholar Iago|There are four spellings of this road and a fight for each one.|You spell it better.|Compostella. Field of the star. One of the four, anyway.`),
 ni:T(`
 914|Tea Grower Bettencourt|The only tea in Stella grows on this hill. You may be impressed.|I need a cup of tea.|Two minutes. Not three. Three's a crime.
@@ -129,7 +129,7 @@ algaria_b:V(`914|Old Fisherman|The nets come up with little lights in them, some
 913|Net Mender|My Shrimpy looked at me on Monday as if I'd come to read the meter.
 911|Boy|I'm guarding the boat. From the grey people. I've got a stick.`),
 luzia:V(`914|Pot Fisher|The oven's still going. The village mascot hasn't moved since you left. Neither have I.
-916|Old Lady|A nice man in grey asked if my Stellamon ever waits for me by the door. I said of course it does. He looked so sorry for it.
+916|Old Lady|A lady in a starry blue coat asked if my Stellamon ever waits for me by the door. I said of course it does. She smiled, and it looked like it hurt.
 913|Tile Painter|I painted the night the star broke. A thousand dots. I went through nine brushes.
 911|Boy|My Stellamon still knows me! I ask it every hour!`),
 almenda:V(`914|Choir Leader|We've got forty voices now. Thirty-eight can sing.
