@@ -10,11 +10,16 @@ const SEQ=(()=>{
  const ZN={verdana:[3,5],costaV:[4,6],vd_soc:[3,5],vd_are:[5,7],vd_cin:[6,9],vd_fal:[8,11],vd_nev:[9,12],vd_cra:[10,13]};
  /* linhas dos lendários: nunca aparecem como selvagens na sequela */
  const LEND=new Set();for(const l of LIN)if(typeof LEN!='undefined'&&l.some(n=>LEN.includes(n)))for(const n of l)LEND.add(n);if(typeof LEN!='undefined')for(const n of LEN)LEND.add(n);
+ /* os iniciais do primeiro jogo e as duas crias da escolha ficam para as zonas do fim: nas zonas do início não aparecem */
+ const TARDE=new Set();for(const l of LIN)if(l.some(n=>[1,4,7,109,127].includes(n)))for(const n of l)TARDE.add(n);
+ const RARO=166;
  S.nivela=()=>{
   for(const k in TAB){const T_=TAB[k];for(let i=T_.length-1;i>=0;i--)if(LEND.has(T_[i][0]))T_.splice(i,1)}
   /* o Monte Brasa tapava a Cinder Slope: o cone passa para oeste, fora do caminho, e a cratera fica fechada por agora */
   if(typeof VULC!='undefined')VULC.x-=30;
-  for(const k in ZN){const T_=TAB[k];if(!T_)continue;const[a,b]=ZN[k];for(const r of T_){r[0]=base(r[0]);r[1]=a;r[2]=r[3]<=3?b+1:b}}
+  for(const k in ZN){const T_=TAB[k];if(!T_)continue;const[a,b]=ZN[k];for(let i=T_.length-1;i>=0;i--)if(TARDE.has(T_[i][0]))T_.splice(i,1);for(const r of T_){r[0]=base(r[0]);r[1]=a;r[2]=r[3]<=3?b+1:b}}
+  /* o dragão de camuflagem é raro: 5% em cada zona onde aparece */
+  for(const k in TAB){const T_=TAB[k],c=T_.filter(r=>r[0]==RARO);if(!c.length)continue;const o=T_.reduce((t,r)=>t+(r[0]==RARO?0:r[3]),0);if(!o)continue;for(const r of c)r[3]=o*.05/.95/c.length}
   for(const d of TROCOS){if(d.base!='verdana')continue;const z=ZN[d.tab]||ZN.verdana;d.niv=[z[0]+1,z[1]+1];d.forte=0;(d.gente||[]).forEach((g,i)=>{g.n=i?2:1;if(g.eq)g.eq=g.eq.map(base)})}
  };
  /* ---- memória do primeiro jogo ---- */
@@ -31,6 +36,7 @@ const SEQ=(()=>{
    async on(a){if(a=='fi')return ficheiro();if(a=='sem'){this.fecha();return res(null)}
     if(a=='co'){let t='';try{t=await navigator.clipboard.readText()}catch(e){}if(t&&valida((()=>{try{return JSON.parse(t)}catch(e){return null}})()))return tenta(t);modo='cola';this.sel='usa';return this.pinta()}
     if(a=='usa')return tenta(this.el.querySelector('#memin')?.value||'');if(a=='tras')return this.volta()}})});
+  const SAIDA=['verdana',-11.6,-2.55];
  /* jogo novo: o mundo fica como ficou no fim do primeiro jogo, dez anos depois, e a equipa parte */
  S.monta=M=>{const f={campeao:1,c6:1,praca:1,ini:4,rival:7,andre1:1,dex:1,rita:1,ve:1,...(M?.flags||{})};
   delete f.calada;delete f.noite;Object.assign(f,{bagD:1,bagE:1,bagF:1,bag:0,costura:0,s2:1});
@@ -38,7 +44,9 @@ const SEQ=(()=>{
   for(const n of M?.caught||[])if(B[n])J.dx[n]=2;
   J.mem={de:M?(M.hallFrom||'team'):'nenhuma',hall:(M?M.hallOfFame:OMISSAO).slice(0,6).map(limpaM),caixa:(M?.box||[]).filter(m=>B[m.n]).sort((a,b)=>(b.lvl||0)-(a.lvl||0)).slice(0,12).map(limpaM)};
   for(const m of J.mem.hall)J.dx[m.n]=2;
-  J.cura=['cura',0,.6,['verdana',-11.6,-3.4]]};
+  J.cura=['cura',0,.6,SAIDA.slice()]};
+ /* gravações da primeira versão: a saída da Healing House ficava em cima da soleira e prendia o Justa */
+ S.arranja=()=>{if(!J?.s2)return;const mau=p=>p&&p[0]=='verdana'&&Math.abs(p[1]+11.6)<.05&&Math.abs(p[2]+3.4)<.05;if(mau(J.cura?.[3]))J.cura[3]=SAIDA.slice();if(mau(J.sai))J.sai=SAIDA.slice();if(mau(J.pos))J.pos[2]=SAIDA[2]};
  const nomeM=m=>m.nick||B[m.n][0],svM=m=>(m.shiny?1:0)|(m.sex=='f'&&typeof FEMF!='undefined'&&FEMF[m.n]?2:0)|((m.n===190?m.mask||0:0)<<2);
  S.novo=async()=>{await cortina(0,.25);const M=await S.pedeMemoria();S.monta(M);await cortina(1,.3);await MUNDO.vai('verdana',-13.6,10.7,0);await S.abertura();grava();
   await fala('',TECL?'Move with the arrow keys or WASD. Press E to talk and to look at things.':'Drag on the left side of the screen to walk. Tap the big button to talk and to look at things.')};
