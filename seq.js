@@ -128,10 +128,10 @@ const SEQ=(()=>{
    (J.eq.length<6?J.eq:J.cx).push(c);f.fg0=3;MUNDO.tiraNpc('fg0');
    await fala('',`${nm} remembers you. ${nm} came back.`);
    await fala('','It is weaker than it was. The rest will come back with time.');
-   await fala('','This is as far as the early build goes. The road to the mainland opens in the next one.')});grava()};
+   await fala('Justa','Come on. Let\'s go and show them.')});grava()};
  /* ---- ligar tudo ---- */
  S.liga=()=>{S.nivela();
   GENTE.verdana=S.gente;CHEGA.verdana=()=>null;GATI.verdana=[];
   const d=TROCOS.find(t=>t.id=='vd1');if(d){d.outros=[...(d.outros||[]),P=>S.fugitivo(P)];const b=MAPAS.vd1;MAPAS.vd1=()=>{const m=b();m.sinc.push(S.vigia);return m}}
-  OBJ.length=0;OBJ.push(()=>{const f=f_();if(!J.s2||!f.s2a)return;const m=J.mem?.hall[0];if((f.fg0||0)<3)return`Find ${m?nomeM(m):'your friend'} on Terrace Road. Leave Verdana to the east, along Levada Walk.`;return'More of Stella opens in the next build.'})};
+  OBJ.length=0;OBJ.push(()=>{const f=f_();if(!J.s2||!f.s2a)return;const m=J.mem?.hall[0];if((f.fg0||0)<3)return`Find ${m?nomeM(m):'your friend'} on Terrace Road. Leave Verdana to the east, along Levada Walk.`;return''})};
  S.liga();return S})();

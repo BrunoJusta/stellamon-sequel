@@ -7,7 +7,7 @@ Fighting:['folego','Second Wind','It gets a little energy back each turn when it
 Ghost:['olhar','Cold Stare','When it comes in, the foe loses some Attack.'],Dark:['olhar','Cold Stare','When it comes in, the foe loses some Attack.'],Dragon:['orgulho','Pride','Its moves hit harder while it is at full energy.'],Normal:['teimoso','Stubborn','From full energy, it always survives one hit.']};
 const ESP_={190:['disfarce','Disguise','Its mask takes the first hit of the battle and breaks. That hit does no damage.'],
 189:['sonambulo','Sleepwalker','After each turn awake, it sleeps for three. Its strongest moves only work while it is asleep.']};globalThis.DSF=new Set();
-const de=m=>ESP_[m.n]||T_[B[m.n][1][0]]||T_.Normal,k=s=>de(s.m)[0];
+const de=m=>ESP_[m.n>300?m.n-300:m.n]||T_[B[m.n][1][0]]||T_.Normal,k=s=>de(s.m)[0];
 const pp={brasa:'Fire',mare:'Water',raiz:'Grass',enxame:'Bug'};
 /* letras Z a subir enquanto dorme */
 let zT=null;const zMat=()=>{if(!zT){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.font='800 58px Outfit,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=9;x.strokeStyle='#14213a';x.strokeText('Z',32,35);x.fillStyle='#fff';x.fillText('Z',32,35);zT=new T.CanvasTexture(c);zT.colorSpace=T.SRGBColorSpace}return new T.SpriteMaterial({map:zT,transparent:true,depthWrite:false,toneMapped:false})};
