@@ -519,7 +519,7 @@ extra('geres',m=>{
   }
  }
 });
-function shell(m,x,z,s=1){
+function shell(m,x,z,s=.55){
  const g=m.g;
  mesh(new T.CylinderGeometry(.56*s,.56*s,.025,20),cor('#225684'),x,.052,z,g);
  for(let j=-4;j<=4;j++){
@@ -556,7 +556,7 @@ for(const id of ['ga_a','ga_b','combarra','compostella'])extra(id,m=>{
   for(const y of [2.4,3.15,3.69])cx(3.6,.083,.15,white,x,y,z+.27,g);
   cx(3.8,.14,.67,white,x,3.79,z+.05,g)
  }
- for(const z of [10.6,7.8,1,-2.4])shell(m,0,z,1.28);
+ for(const z of [10.6,7.8,1,-2.4])shell(m,0,z,.7);
  if(!port)for(const x of [-.9,7.3])hydrangea(x,-9.6);
  if(port){
   for(const x of [-7,-3.9,3.8,7])hydrangea(x,-4.46);
@@ -617,8 +617,15 @@ for(const id of ['loja','cura'])extra(id,m=>{
    mesh(new T.CylinderGeometry(.205,.205,.075,16),dark,x,1.065,-1.62,g);
    mesh(new T.SphereGeometry(.144,12,8),new T.MeshBasicMaterial({color:'#86ffff'}),x,1.14,-1.62,g)
   }
+  // Storage bay floor marker.
+  for(const s of [-1,1])box(2.75+s*.16,.04,-1.53,.42,.02,.092,accent).rotation.y=-s*.55;
   for(const s of [-1,1])box(0,.067,.76,s===1?1.18:.34,.014,s===1?.34:1.18,cream)
  }else{
+  // Checkout register and receipt roll.
+  box(-3.03,1.1,-1.47,.56,.16,.49,dark);
+  box(-3.03,1.34,-1.55,.5,.38,.12,trim);
+  box(-3.03,1.36,-1.48,.41,.22,.025,cor('#a1f2cf'));
+  for(let j=0;j<4;j++)box(-3.2+j*.11,1.2,-1.32,.08,.04,.09,cream);
   const labels=['#d54d40','#eda92f','#5baf82','#4784ab'].map(c=>cor(c));
   for(let j=0;j<4;j++){
    const y=.42+j*.61;
@@ -653,5 +660,3 @@ extra('estadio',m=>{
 });
 
 return M})();
-
-
