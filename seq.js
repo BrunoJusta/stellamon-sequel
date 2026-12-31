@@ -8,7 +8,12 @@ const SEQ=(()=>{
  const base=n=>BASE[n]||n;
  /* níveis da sequela por zona. A ordem do jogo é ao contrário do primeiro: começa-se na ilha */
  const ZN={verdana:[3,5],costaV:[4,6],vd_soc:[3,5],vd_are:[5,7],vd_cin:[6,9],vd_fal:[8,11],vd_nev:[9,12],vd_cra:[10,13]};
+ /* linhas dos lendários: nunca aparecem como selvagens na sequela */
+ const LEND=new Set();for(const l of LIN)if(typeof LEN!='undefined'&&l.some(n=>LEN.includes(n)))for(const n of l)LEND.add(n);if(typeof LEN!='undefined')for(const n of LEN)LEND.add(n);
  S.nivela=()=>{
+  for(const k in TAB){const T_=TAB[k];for(let i=T_.length-1;i>=0;i--)if(LEND.has(T_[i][0]))T_.splice(i,1)}
+  /* o Monte Brasa tapava a Cinder Slope: o cone passa para oeste, fora do caminho, e a cratera fica fechada por agora */
+  if(typeof VULC!='undefined')VULC.x-=30;
   for(const k in ZN){const T_=TAB[k];if(!T_)continue;const[a,b]=ZN[k];for(const r of T_){r[0]=base(r[0]);r[1]=a;r[2]=r[3]<=3?b+1:b}}
   for(const d of TROCOS){if(d.base!='verdana')continue;const z=ZN[d.tab]||ZN.verdana;d.niv=[z[0]+1,z[1]+1];d.forte=0;(d.gente||[]).forEach((g,i)=>{g.n=i?2:1;if(g.eq)g.eq=g.eq.map(base)})}
  };
