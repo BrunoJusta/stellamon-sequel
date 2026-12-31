@@ -325,7 +325,7 @@ LIN.forEach(l=>l.forEach((n,i)=>{FASE[n]=i;if(l[i+1])(EVO[n]?EVO2:EVO)[n]=[l[i+1
 const SONHOS={189:['sonhoFogo','sonhoFada','sonhoMedo']},ACORDADO={189:[[1,'encontrao'],[3,'careta'],[5,'fagulha'],[10,'calma'],[13,'palpite'],[32,'piscadela']]},forte=(n,k)=>!!SONHOS[n]&&G[k][2]!='s'&&G[k][3]>60;
 /* tira os golpes fortes a quem já os tinha (gravações antigas, ou o Napuff ao evoluir) e devolve os nomes */
 const soFracos=m=>{if(!SONHOS[m.n])return[];const f=m.g.filter(g=>forte(m.n,g.k));if(!f.length)return[];m.g=m.g.filter(g=>!forte(m.n,g.k));for(const[l,k]of[...ACORDADO[m.n]].reverse())if(m.g.length<4&&l<=m.l&&!m.g.some(g=>g.k==k))m.g.push({k,pp:G[k][5]});return f.map(g=>G[g.k][0])};
-const aprende=n=>{if(ACORDADO[n])return ACORDADO[n];const b=B[n],fs=b[2][1]>=b[2][3]?1:2,o=[];for(const t of b[1])for(const l of AP[t])o.push([l[0],l[fs]]);if(!b[1].includes('Normal'))o.push([1,'encontrao']);o.push([3,b[5]],[10,b[6]]);const v={};return o.sort((a,c)=>a[0]-c[0]).filter(q=>!v[q[1]]&&(v[q[1]]=1))};
+const aprende=n=>{if(n>300&&n<500)n-=300;if(ACORDADO[n])return ACORDADO[n];const b=B[n],fs=b[2][1]>=b[2][3]?1:2,o=[];for(const t of b[1])for(const l of AP[t])o.push([l[0],l[fs]]);if(!b[1].includes('Normal'))o.push([1,'encontrao']);o.push([3,b[5]],[10,b[6]]);const v={};return o.sort((a,c)=>a[0]-c[0]).filter(q=>!v[q[1]]&&(v[q[1]]=1))};
 const golpesDe=(n,l)=>{const a=aprende(n).filter(q=>q[0]<=l).map(q=>q[1]);return a.slice(-4)};
 EVO[173]=[174,55];EVO[188]=[189,28];EVO[191]=[192,30];EVO[197]=[198,32];EVO[199]=[200,28];
 /* itens: nome, ícone, bolso, preço, descrição, efeito */
