@@ -44,10 +44,10 @@ const cria2=()=>f_().cria==127?109:127,linha2=l=>idade(cria2(),l);
 const faisca=(a,c='#fff6c0')=>{for(let k=0;k<26;k++)part(a.x+(Math.random()-.5)*1.6,3+Math.random()*1.6,a.z+(Math.random()-.5)*1.6,{vy:-1.2,f:2.4,s:.16,c,v:1.6})};
 const rouba=(a,b)=>{for(let k=0;k<34;k++)part(a.x+(Math.random()-.5)*.8,.4+Math.random()*1.4,a.z+(Math.random()-.5)*.8,{vx:(b.x-a.x)*.7,vz:(b.z-a.z)*.7,vy:.6+Math.random(),f:1,s:.26,c:k%3?'#ffe9a8':'#bfe6ff',v:1.3,t:-k*.02})};
 /* ---- os amigos que voltam ---- */
-const volta=async(i,l)=>{const m=ME()[i],n=m.n,a=A('fg'+i);if(a){a.vira(JS().x,JS().z);JS().vira(a.x,a.z)}await fala('Justa',`${nm(m)}.`);await pausa(.6);som.cria(n);if(a)faisca(a);await legenda('A light came down slowly, as if it was making sure of the address.',3000);som.fx('captou');
- const c=cria(n,l,{iv:22,s:m.shiny?1:0,sx:m.sex||undefined,na:m.nature||undefined});if(m.nick)c.ap=m.nick;c.onde=m.caught||'';if(n===190&&m.mask)c.mascara=m.mask;J.dx[n]=2;const cheia=J.eq.length>5;(cheia?J.cx:J.eq).push(c);f_()['fg'+i]=3;sai('fg'+i);await fala('',`${nm(m)} remembers you. ${nm(m)} came back.${cheia?' Your team is full, so it will wait in the Box.':''}`);grava()};
+const volta=async(i,l)=>{const m=ME()[i],n=m.n,a=A('fg'+i);if(a)await MUNDO.cam((JS().x+a.x)/2,(JS().z+a.z)/2,.72,.56,.8);if(a){a.vira(JS().x,JS().z);JS().vira(a.x,a.z)}await fala('Justa',`${nm(m)}.`);await pausa(.6);som.cria(n);if(a)faisca(a);await legenda('A light came down slowly, as if it was making sure of the address.',3000);som.fx('captou');
+ const c=cria(n,l,{iv:22,s:m.shiny?1:0,sx:m.sex||undefined,na:m.nature||undefined});c.oldFriend=i+1;if(m.nick)c.ap=m.nick;c.onde=m.caught||'';if(n===190&&m.mask)c.mascara=m.mask;J.dx[n]=2;const cheia=J.eq.length>5;(cheia?J.cx:J.eq).push(c);f_()['fg'+i]=3;sai('fg'+i);await fala('',`${nm(m)} remembers you. ${nm(m)} came back.${cheia?' Your team is full, so it will wait in the Box.':''}`);grava()};
 const FG=[null,
-{map:'r10b',l:21,onde:'Golden Plains',d:'Something cries among the sunflowers there. It won\'t come near people.',f:async()=>{const m=ME()[1],n=nm(m);await fala('',`${n} is hiding in the tall gold grass. When you step closer, it steps back. It looks hungry.`);const q=await fala('','What will you do?',{esc:[J.it.cha?'Leave some tea and sit down':'Sit down and wait','Step back']});if(q)return;if(!J.it.cha)return fala('','You sit for a long time. It watches you. It would come for something warm to drink. You have no Lemon Balm Tea.');J.it.cha--;await cena(async()=>{await cortina(1,.5);await legenda('You put the cup down, sat with your back to it, and talked about nothing. The weather. The road. Vianela.',4200);await cortina(0,.5);await fala('','The cup is empty. Something is breathing behind your shoulder.');await volta(1,21)})}},
+{map:'r10b',l:21,onde:'Golden Plains',d:'Something cries among the sunflowers there. It won\'t come near people.',f:async()=>{const m=ME()[1],n=nm(m);await fala('',`${n} is hiding in the tall gold grass. When you step closer, it steps back. It looks hungry.`);const q=await fala('','What will you do?',{esc:[J.it.cha?'Leave some tea and sit down':'Sit down and wait','Step back']});if(q)return;if(!J.it.cha)return fala('','You sit for a long time. It watches you. It would come for something warm to drink. You have no Lemon Balm Tea. Try a striped awning in town.');J.it.cha--;await cena(async()=>{await cortina(1,.5);await legenda('You put the cup down, sat with your back to it, and talked about nothing. The weather. The road. Vianela.',4200);await cortina(0,.5);await fala('','The cup is empty. Something is breathing behind your shoulder.');await volta(1,21)})}},
 {map:'r7d',l:31,onde:'Dune Boardwalk',d:'Two people in grey have been seen cornering a Stellamon between Cape Ondaria and Aveira.',f:async()=>{const m=ME()[2],n=nm(m);await cena(async()=>{const a=await traz('s1',SN[0],'Snuffer',-1.8,-1.2),b=await traz('s2',SN[1],'Snuffer',1.8,-1.2);await fala('Snuffer','Easy. It\'s nearly done. This one held on to its light harder than the others.');await fala('Snuffer','Who\'s that? Oh. It\'s HIM. It\'s the one it was holding on to.')});if(!await luta('Snuffers',SN,eqN([[94,30],[27,30],[157,31],[37,31]]),{mus:'ordem',fim:'It bit me. It doesn\'t know who you are and it still bit me for you.'})){sai('s1','s2');return}sai('s1','s2');await cena(async()=>{await fala('',`${n} stands between you and the path they ran down. It isn't sure why.`);await volta(2,31)})}},
 {map:'cume',l:36,onde:'Summit Trail, on Mount Stella',d:'A strong Stellamon guards the snow up there and lets nobody past.',f:async()=>{const m=ME()[3],n=nm(m);await fala('',`${n} bars the path. It remembers how to fight. It doesn't remember what for.`);const q=await fala('','Battle it?',{esc:['Yes','Not yet']});if(q)return;const c=cria(m.n,36,{iv:22,s:m.shiny?1:0,sx:m.sex||undefined});if(m.nick)c.ap=m.nick;const r=await combate({tipo:'selvagem',eq:[c],semCaptura:'It isn\'t wild. It\'s lost.',semFuga:1,mus:'andre'});if(r=='perdeu')return MUNDO.derrota();await cena(async()=>{await fala('',`${n} sits down in the snow. That last move was one you taught it.`);await volta(3,36)})}},
 {map:'vm_b',l:47,onde:'Northern Ridge, above Vianela',d:'It runs from people, but it stops for Stellamon it used to know.',f:async()=>{const m=ME()[4],n=nm(m),am=J.eq.find(q=>[0,1,2,3].some(i=>ME()[i]&&q.n==ME()[i].n&&(f_()['fg'+i]||0)>=3));if(!am)return fala('',`${n} watches you from the rocks and won't come down. It keeps looking behind you, as if somebody were missing. Maybe an old friend from your team could reach it.`);await cena(async()=>{await fala('',`${NOM(am)} walks out in front of you, all by itself. ${n} comes down from the rocks one step at a time.`);som.cria(am.n);await pausa(.5);await legenda('They stood nose to nose for a while. Whatever they said, it wasn\'t for you.',3400);await volta(4,47)})}}];
@@ -209,7 +209,7 @@ S.final=async()=>{const f=f_(),m5=ME()[5],n5=m5?nm(m5):'';if(!J.tr.q_t1||!J.tr.q
   await fala('Justa',m5?`${n5}! I'm here! I'm late! I'm HERE!`:'I\'m here! We\'re all here!');som.cria(m5?m5.n:28);faisca(j);await pausa(.5);await fala('Rita','THUNDER WOOFIN! BARCELA! Page two hundred and six! His name\'s TROVÃO!');await fala('André','I don\'t know any names! I\'m just going to shout ALL the ones I know! MIGUEL! PIPOCA! BIG STEVE!');await legenda('And from outside, down the valley and over the hills, they heard it. Four hundred and eleven people outside a clinic. A professor with a slideshow. A lighthouse keeper. A boy on a beach. Everyone in Stella, out in the street, calling somebody home for dinner.',7600);S._alvo=.55;som.toca('titulo');await legenda('One by one, the lights turned round.',2800);
   await fala('Véspera','They\'re leaving. They\'re all going. They still want to.');const b=await traz('brQ',59,'Saudadoir',1.8,-3);await fala('','One light hasn\'t moved. It\'s old, and very small. Something grey and slow has come out from behind the last shelf to look at it.');await fala('Justa','Véspera. What was her name? The one who stood up.');await pausa(1.2);await fala('Véspera','...Bruma.');await fala('Véspera','She was mine. She was the first one I ever took in, and I was so busy with the others. I was across the YARD, and she was waiting for me, and I never even...');await fala('Véspera','I took hers out first. I told myself it was for her.');await fala('Justa','She\'s right there.');await pausa(.8);v.vira(b.x,b.z);await fala('Véspera','Bruma. Bruma, it\'s me. I\'ve finished work.');faisca(b,'#d8c8ff');som.cria(59);await anda(b,v.x+.9,v.z+.5,1.6);await legenda('She stood up.',2600);await legenda('It wasn\'t the cart.',2600);
   S._alvo=0;await MUNDO.cam(null);await legenda('Nebulursa counted them out, one at a time. When the last one had gone, it was still there. There was nobody left in it but itself.',4600);som.cria(201);const nb=A('neb');if(nb)await anima(1.6,k=>{nb.dy=k*k*6});await legenda('It went up through the roof as if it wasn\'t there, and out over the park. It didn\'t look frightened any more. It looked like somebody who\'d been given a very big house and wanted to see all the rooms.',6800);S.limpaF();
-  if(m5){const c=cria(m5.n,62,{iv:26,s:m5.shiny?1:0,sx:m5.sex||undefined,na:m5.nature||undefined});if(m5.nick)c.ap=m5.nick;c.onde=m5.caught||'';J.dx[m5.n]=2;(J.eq.length<6?J.eq:J.cx).push(c);f.fg5=3;som.fx('captou');await fala('',`${n5} came back.${J.eq.includes(c)?'':' It will wait for you in the Box.'}`)}
+  if(m5){const c=cria(m5.n,62,{iv:26,s:m5.shiny?1:0,sx:m5.sex||undefined,na:m5.nature||undefined});c.oldFriend=6;if(m5.nick)c.ap=m5.nick;if(m5.n===190&&m5.mask)c.mascara=m5.mask;c.onde=m5.caught||'';J.dx[m5.n]=2;(J.eq.length<6?J.eq:J.cx).push(c);f.fg5=3;som.fx('captou');await fala('',`${n5} came back.${J.eq.includes(c)?'':' It will wait for you in the Box.'}`)}
   await fala('Rita','Did you see it? It had YOUR light in it, and mine, and everybody\'s. It\'s still out there.');await fala('André','So nobody\'s going to arrest her?');await fala('Rita','She\'s going to help me give back four hundred and one bowls. In person. With an apology for each. I\'d honestly rather be arrested.');await fala('André','Right! Good! So. Justa. Eight Badges. I\'ve been Champion for nine years, and every single day somebody says, "Yes, but did you ever beat HIM?"');await fala('André','Algaria. Up the hill. Bring everyone. I\'m going to be UNBEARABLE.')});
  f.qui=1;await MUNDO.refaz();grava()};
 /* ---- LIGA ---- */
@@ -252,5 +252,501 @@ const FEITO='ab ag al and4 and5 and6 andF andre1 andre2 andre3 aveV bagA bagB ba
 const ar0=SEQ.arranja;SEQ.arranja=()=>{ar0?.();if(!J?.s2)return;const f=J.fl;/* quem gravou onde agora há um ginásio acorda à porta dele */for(const[k,x0,x1,z0,z1,x,z]of[['verdana',2.6,10.2,4.8,10.4,5,11.2],['algaria',1.2,8.2,-9.4,-3.9,3.5,-2.8],['nineisles',1.9,8.9,-8.8,-3.4,4.2,-2.2],['aveira',3.6,10.4,-3,2,5.7,2.2],['vimara',5.2,12.8,-7.4,-1.9,7.6,-.8],['ribera',10.2,17.8,0,5.4,12.6,6.4],['jurela',9.6,17.2,-10,-4.9,12,-3.6],['compostella',9.6,17.2,-10,-4.9,12,-3.6]]){const p=J.pos;if(p&&p[0]==k&&p[1]>x0&&p[1]<x1&&p[2]>z0&&p[2]<z1){p[1]=x;p[2]=z}}SF.limpa();if(f._w!=2){for(const k of FEITO)f[k]??=1;Object.assign(f,{alc:3,alc0:1,alc1:1,alc2:1,ave:3,vim:3,vim0:1,vim1:1,vim2:1,nd:3,chv:3,cab:3,mare:3,_w:2});delete f.festa;delete f.noite;delete f.calada;f.ini??=4;f.rival??=7}J.luz??={}};
 const mo0=SEQ.monta;SEQ.monta=M=>{mo0(M);SEQ.arranja()};
 /* mapa: a Galiza por cima da região */
+/* Ten years on. Reuse non-enterable lots, keeping their footprints. */
+{
+ const towns={
+ vianela:['Sails','The sail loft closed when Mum retired. My twins make kites upstairs now.','#277878'],
+ ribera:['Letters','Our last letterpress. Dad taught me here. My daughter prints the university paper next door.','#923e42'],
+ aveira:['Salt','Grandad sold his last sack here. My boys turned the storehouse into a rowing school.','#30699a'],
+ algaria:['Citrus','The marmalade shop is closed. My sisters and I opened a nursery for young Stellamon.','#c37529'],
+ vimara:['Thread','The loom is quiet. My sons opened a music school with the money Gran left us.','#617545'],
+ barcela:['Clay','No more pots for sale. My girls built a kiln for the whole neighbourhood.','#ad5039'],
+ tagira:['Tickets','Tickets now sold on board. My grandchildren run the tram workshop.','#aa7423'],
+ ondaria:['Nets','The net shop shut last winter. Our daughter built a rescue station for stranded swimmers.','#276f83']};
+ const build=Mapa.prototype.casa;
+ Mapa.prototype.casa=function(x,z,o={}){
+  const t=towns[this.id];
+  if(!t||o.vai||o.loja||o.simb||o.ry||o.rise||this.legacyLots>=2)return build.call(this,x,z,o);
+  const i=this.legacyLots||0;this.legacyLots=i+1;
+  const front=z+(o.d||3.6)/2,g=this.g;
+  const result=build.call(this,x,z,{...o,pisos:i?3:1,parede:i?'#fff1c8':'#cabdaf',por:t[2],telh:i?t[2]:'#804e42',az:i});
+  if(!i){
+   for(let j=0;j<9;j++)cx(1.48,.168,.1,cor(j%2?'#63534b':'#776b60'),x,.13+j*.18,front+.16,g);
+   cx(1.17,.4,.09,cor('#963c35'),x,1.14,front+.25,g);
+   cx(.82,.08,.04,cor('#fff1cc'),x,1.14,front+.31,g);
+   this.ativ.push({x,z:front+.48,verbo:'Read',t:t[0]+' · CLOSED. '+t[1]});
+  }else{
+   for(let j=-3;j<=3;j++)cx(.39,.14,.78,cor(j%2?t[2]:'#fff3df'),x+j*.39,2.1,front+.28,g);
+   this.ativ.push({x,z:front+.55,verbo:'Visit',f:async()=>{
+    const p=J.eq[0];if(!p)return;
+    const k='family_'+this.id;
+    som.cria(p.n);faisca(JS());
+    if(f_()[k])return fala('',NOM(p)+' knows the knock. The children answer it from upstairs.');
+    f_()[k]=1;await fala('',t[1]+' '+NOM(p)+' taps twice. Two small hands tap back.');
+    await MUNDO.recebe('cha',1);
+   }});
+  }
+  return result
+ };
+ for(const [id,t] of Object.entries(towns)){
+  const residents=GENTE[id];
+  GENTE[id]=()=>{
+   const list=residents?.()||[];
+   if(MAPA?.id!==id)return list;
+   const door=MAPA.ativ.find(a=>a.verbo==='Visit');if(!door)return list;
+   const used=list.map(n=>[n.x,n.z]).concat([[door.x,door.z]]);
+   const add=(k,model,name,side,line)=>{
+    const [x,z]=perto(door.x+side*1.6,door.z+.45,used);
+    if(!livreP(x,z,.35)||used.some(([u,v])=>Math.hypot(u-x,v-z)<1))return;
+    used.push([x,z]);list.push({k:'years_'+k,id:model,n:name,x,z,ry:-side*.8,fixo:1,
+     f:()=>fala(name,line())})
+   };
+   add('adult',914,'Grandparent',-1,()=>t[1]);
+   add('child',id.length%2?911:912,'Grandchild',1,()=>f_()['family_'+id]?'I know that knock! Can we play again?':'Try our striped awning. Your partner can knock too!');
+   return list
+  }
+ }
+ /* Sky prints appear before the creature has a body. */
+ for(const [id,line] of Object.entries({
+ verdana:'Four warm hollows in the grass. The stars reflected in them are moving together.',
+ algaria:'The sand is dry except for one giant paw print. Your partner hears a heartbeat under it.',
+ aveira:'The canal mirrors two round ears. There is only empty sky above the roofs.',
+ vianela:'A child has drawn the same four stars on every step. Underneath, one word. Counting.'})){
+  const prev=S2M.EX[id];S2M.EX[id]=m=>{
+   prev?.(m);
+   const v=MUNDO.VP[id]||[0,0];
+   for(let r=2;r<12;r++)for(let a=0;a<16;a++){
+    const x=v[0]+r*Math.cos(a*.4),z=v[1]+r*Math.sin(a*.4);
+    if(!m.livre(x,z)||m.col.some(c=>c.x0!=null?x>c.x0-1&&x<c.x1+1&&z>c.z0-1&&z<c.z1+1:Math.hypot(x-c.x,z-c.z)<c.r+1)||m.ativ.some(p=>Math.hypot(p.x-x,p.z-z)<2))continue;
+    const done=()=>f_().qui||f_()['sky_'+id];
+    for(const [dx,dz] of [[0,0],[-.32,-.32],[0,-.46],[.32,-.32]])brilhoQ(m,x+dx,z+dz,'#bfadff',done,.24);
+    m.ativ.push({x,z,verbo:'Listen',ligado:()=>!done(),f:async()=>{
+     f_()['sky_'+id]=1;som.cria(201);await fala('',line);
+     if(J.eq[0]){som.cria(J.eq[0].n);await fala('',NOM(J.eq[0])+' answers. A tiny star rises from the print.')}
+    }});return
+   }
+  }
+ }
+}
+/* Field memories. Save the stages, rebuild the local trail after a map change. */
+{
+ const tasks=[
+ ['Show it you can be still. Stand by the gold light for three seconds.','Wait','It takes a step towards you. Call it now.'],
+ ['Ask your partner to sniff out two sprigs of lemon balm. Follow the green lights.','Sniff','Your partner brings back enough leaves for a cup.'],
+ ['Two little warning bells in the dunes. Muffle both before the guards hear you.','Muffle','The last bell falls silent. Now face the guards.'],
+ ['Echo the mountain call. Touch one crystal, then the pair, then one again.','Echo','A familiar challenge rolls down the mountain.'],
+ ['Walk the ridge together. Follow the pink lights with an old friend.','Guide','Two sets of tracks meet in the dust.'],
+ ['Three shelves still glow. Listen for your friend. The other lights know its name too.','Listen','The shelves hum your old team song. Speak to Véspera.']];
+ const counts=[1,2,2,3,3,3],colours=['#ffd250','#75ff98','#ff8566','#64ceff','#ff9dce','#dfb0ff'];
+ function trial(i,next){
+  return async()=>{
+   const m=MAPA,f=f_(),k='trail_'+i,goal=counts[i],t=tasks[i];
+   if(!ME()[i]||f[k]>=goal)return next();
+   if(i===4&&!J.eq.some(p=>ME().slice(0,4).some((q,j)=>q.n===p.n&&f['fg'+j]>=3)))return next();
+   if(m.memoryTrail===k)return fala('',t[0]+' ('+(f[k]||0)+'/'+goal+')');
+   const j=JS(),spots=[],n=i===3?2:goal;
+   for(let a=0;a<32&&spots.length<n;a++){
+    const angle=a*2.4,r=2.3+(a%4)*.52,x=j.x+r*Math.cos(angle),z=j.z+r*Math.sin(angle);
+    if([.25,.5,.75,1].every(b=>livreP(j.x+b*(x-j.x),j.z+b*(z-j.z),.33))&&!spots.some(([u,v])=>Math.hypot(x-u,z-v)<1.9)&&!m.ativ.some(p=>Math.hypot(x-p.x,z-p.z)<1.5))spots.push([x,z])
+   }
+   if(spots.length<n)return next();
+   m.memoryTrail=k;
+   const step=()=>f_()[k]||0,active=a=>step()<goal&&(i===3||step()===a);
+   spots.forEach(([x,z],a)=>{
+    brilhoQ(m,x,z,i===3&&a?'#ffd250':colours[i],()=>!active(a),.8);
+    // Small field props follow the same visibility rule as the interaction.
+    const prop=new T.Group;prop.position.set(x,.12,z);m.c.add(prop);
+    const piece=(geo,c,u,y,v)=>mesh(geo,new T.MeshBasicMaterial({color:c}),u,y,v,prop);
+    if(i===1){
+     for(let q=0;q<5;q++){
+      const leaf=piece(new T.SphereGeometry(.14,6,4),q%2?'#619946':'#a7d651',0,.1,0);
+      leaf.scale.set(.55,1.8,.42);leaf.rotation.z=(q-2)*.58;leaf.rotation.y=q*1.6
+     }
+    }else if(i===2){
+     piece(new T.CylinderGeometry(.11,.24,.31,12),'#d98d32',0,.25,0);
+     piece(new T.TorusGeometry(.09,.025,5,12),'#ffdf89',0,.48,0);
+     piece(new T.SphereGeometry(.07,8,6),'#623623',0,.07,0);
+    }else if(i===3){
+     for(let q=0;q<=a;q++)piece(new T.OctahedronGeometry(.2),a?'#ffcd59':'#60c4ff',q*.46-a*.23,.2,0);
+    }else if(i===4){
+     for(const [u,v] of [[0,0],[-.16,-.19],[0,-.25],[.16,-.19]])
+      piece(new T.SphereGeometry(v?.07:.14,8,6),'#ffabc9',u,.05,v).scale.y=.38
+    }else{
+     piece(new T.TorusGeometry(i?.32:.84,.032,5,32),colours[i],0,.04,0).rotation.x=PI/2
+    }
+    m.sinc.push(()=>{prop.visible=active(a)});
+    let elapsed=0;
+    const advance=()=>{
+     if(!active(a))return;
+     if(i===3&&a!==step()%2){f_()[k]=0;aviso('Try again. One, two, one.');return}
+     f_()[k]=step()+1;faisca(JS());
+     const p=i===5?ME()[[0,1,5][a]]:J.eq[0];if(p)som.cria(p.n);
+     if(i===2) som.fx('captou');
+     if(i===5&&p)aviso(nm(p)+' · '+step()+'/'+goal);
+     if(i===1&&step()===goal)J.it.cha=(J.it.cha||0)+1;
+     if(i!==5||step()===goal)aviso(step()===goal?t[2]:t[1]+' · '+step()+'/'+goal);grava()
+    };
+    if(!i)m.sinc.push(dt=>{
+     if(MAPA!==m||!active(a)||CUT.on||BAT)return;
+     const p=JS();if(!p||Math.hypot(x-p.x,z-p.z)>1||p.v>.1){elapsed=0;return}
+     elapsed+=dt;if(elapsed>=3)advance()
+    });
+    else m.ativ.push({x,z,verbo:t[1],ligado:()=>active(a),f:advance})
+   });
+   await fala('',t[0])
+  }
+ }
+ const call=SEQ.chama;SEQ.chama=()=>f_().fg0>=2?trial(0,call)():call();
+ for(let i=1;i<=4;i++)FG[i].f=trial(i,FG[i].f);
+ const end=S.final;S.final=()=>J.tr.q_t1&&J.tr.q_t2?trial(5,end)():end();
+}
 return S})();
 
+
+/* StellaLink and field life. All per-save data is optional for old saves. */
+const StellaLink=(()=>{
+ const phase=()=>Vida.fase(),day=()=>Math.floor((J.tp||0)/720);
+ const buddy=()=>J.eq.find(q=>q.hp>0);
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function forecast(m,offset=0){
+  if(m.dentro)return 'Indoors';
+  const i=Math.floor((J.tp||0)/90)+offset;
+  const night=J.fl.noite||Math.floor(i/2)%4===3;
+  const high=['geres','cume','monte','pitela','ge_a'].includes(m.id);
+  const a=(i+(J.sem||0)%19+m.id.length)%7;
+  if(night&&a%2===0)return high?'Aurora':'Shooting stars';
+  return ['Clear','Breeze',high?'Snow':'Rain','Clear',high?'Mist':'Rain','Thunder','Clear'][a]
+ }
+ // Only ring in free exploration. Declined calls stay in the log.
+ const contacts=[
+  ['rita','Rita',()=>J.fl.fg0>=3,'Did it know your voice?',['It did.','It took a while.'],['I knew it. I kept saying your name to the kettle while you were away.','You gave it time. That matters more than getting there first.']],
+  ['andre','André',()=>J.ins>=1,'First badge! Do you still polish them on your sleeve?',['Every time.','I have a case now.'],['Good. Mine still has a bit of your shirt stuck in it.','A CASE? You have changed, Justa. I am telling Gran.']],
+  ['aurora','Dona Aurora',()=>J.fl.via,'I heard the square singing. Did you go to the fountain?',['I did.','Not yet.'],['Your father always said the echo was the best singer in town.','Bring an old friend. Stand by the south edge and listen.']],
+  ['edgar','Edgar',()=>J.vi.geres,'I can barely hear you over the falls. Which way are you heading?',['West','East'],['Look for blue stone beside the western pool. There is a way in.','Take a Water partner to the reservoir. The bell is still down there.']],
+  ['francisca','Francisca',()=>J.fl.fim2,'I have a very serious League question. Rematch?',['Absolutely!','Give me a minute.'],['YES! I have already ironed the skirt!','Fine. One minute. I am counting VERY slowly.']]
+ ];
+ let ringing=false;
+ async function call(c,incoming){
+  if(ringing||CUT.on||BAT)return;
+  ringing=true;const [key,name,,line,choices,answers]=c;
+  const log=J.linkCalls??={};MUNDO.pausa(1);
+  try{
+   if(incoming){
+    log[key]='missed';J.lastRing=J.tp||0;
+    som.notaMemoria?.(659,.23);
+    if(await fala('StellaLink',name+' is calling.',{esc:['Answer','Call back later']})!==0)return
+   }
+   const reply=await fala(name,line,{esc:choices});
+   if(reply===0||reply===1){await fala(name,answers[reply]);log[key]='answered'}
+  }finally{ringing=false;MUNDO.pausa(0);grava()}
+ }
+ function ring(){
+  if(!J.s2||ringing||CUT.on||BAT||topoP()||MAPA.dentro||!J.fl.s2a||J.fl.fg0!==3||J.fl.calada||MUNDO.mt||MUNDO.jg.v>0||J.tp-(J.lastRing??-90)<90)return;
+  const pending=contacts.find(([key,,ready])=>!J.linkCalls?.[key]&&ready());
+  if(pending)void call(pending,true)
+ }
+ // Regional visitors never replace ordinary species or occupy a water tile.
+ const visitors={Rain:[85,87],Thunder:[72,25],Breeze:[47,16],Mist:[60,58],Snow:[126,184],Aurora:[170,61],'Shooting stars':[92,54]};
+ function visitor(m,wx=forecast(m)){
+  if(!J.s2||m.dentro||!visitors[wx]||!m.erva.some(e=>!e.ag))return;
+  return visitors[wx].find(n=>!m.erva.some(e=>TAB[e.tab]?.some(row=>row[0]===n)))
+ }
+ // Field visitors use the existing NPC interaction, then the normal wild battle.
+ const guestKey='link_weather';
+ let poll=0,quiet=0,where=null;
+ function field(m,dt,wx){
+  const slot=Math.floor(J.tp/90),j=MUNDO.jg;
+  if(where!==m){where=m;quiet=0;poll=0}
+  const a=MUNDO.npc(guestKey);
+  if(a&&(a.slot!==slot||a.wx!==wx||Math.hypot(j.x-a.x,j.z-a.z)>26))MUNDO.tiraNpc(guestKey);
+  if(CUT.on||BAT||MUNDO.ocup||topoP()||J.fl.calada||!J.fl.s2a||J.fl.fg0!==3){quiet=0;return}
+  quiet=j.v>0?0:quiet+dt;
+  if(quiet>2.5&&!MUNDO.mt){quiet=0;ring();if(ringing)return}
+  if(a){
+   if(a.a&&!reduced&&Math.random()<dt*3)part(a.x,a.a.alt+.25,a.z,{f:1,s:.22,c:'#80efff',vy:.36,v:.64});
+   return
+  }
+  poll-=dt;if(poll>0||J.lastWeatherCatch===slot||!buddy())return;
+  poll=1;
+  const n=visitor(m,wx);if(!n)return;
+  for(const e of m.erva){
+   if(e.ag||Math.hypot(Math.max(e.x0-j.x,0,j.x-e.x1),Math.max(e.z0-j.z,0,j.z-e.z1))>13)continue;
+   const level=TAB[e.tab]?.find(row=>COND(row,0));if(!level)continue;
+   for(let i=0;i<24;i++){
+    const x=e.x0+Math.random()*(e.x1-e.x0),z=e.z0+Math.random()*(e.z1-e.z0),d=Math.hypot(x-j.x,z-j.z);
+    if(d<4||d>14||!e.on(x,z)||MUNDO.bate(x,z,.45)||!m.livre(x,z))continue;
+    const p=cria(n,rnd1(level[1],level[2]));p.weatherMet=wx;
+    void MUNDO.poeNpc({k:guestKey,id:n,n:B[n][0],x,z,ry:Math.atan2(j.x-x,j.z-z),slot,wx,fixo:1,shiny:SV(p),longe:1.9,
+     f:async()=>{
+      if(!buddy()||MAPA!==m||forecast(m)!==wx||Math.floor(J.tp/90)!==slot||J.lastWeatherCatch===slot)return;
+      MUNDO.tiraNpc(guestKey);J.lastWeatherCatch=slot;
+      const result=await combate({tipo:'selvagem',eq:[p]});
+      if(result==='perdeu')return MUNDO.derrota();
+      await MUNDO.segue()
+     }});
+    return
+   }
+  }
+ }
+ function sky(m){
+  if(m.dentro)return;
+  let clock=0,wx='',aura=null;
+  m.sinc.push(dt=>{
+   if(!J?.s2||MAPA!==m||BAT||!MUNDO.jg)return;
+   if(J.stellaPin?.id===m.id){
+    if(!m.linkStar){m.linkStar=estrela3D('#ffc74e');m.linkStar.scale.setScalar(.23);m.c.add(m.linkStar)}
+    m.linkStar.visible=true;m.linkStar.position.set(J.stellaPin.x,1.6,J.stellaPin.z)
+   }else if(m.linkStar)m.linkStar.visible=false;
+   const now=forecast(m),j=MUNDO.jg;field(m,dt,now);
+   if(now!==wx){
+    if(wx&&!CUT.on&&!topoP())aviso(now,'sparkle');
+    wx=now;
+    if(!aura&&wx==='Aurora'){
+     aura=new T.Group;m.c.add(aura);
+     for(let i=0;i<16;i++){
+      const mat=new T.MeshBasicMaterial({color:i%2?'#80ffcf':'#969dff',transparent:true,opacity:.115,depthWrite:false,side:T.DoubleSide});
+      const e=mesh(new T.PlaneGeometry(1.7,5+Math.cos(i)),mat,i*1.35-10,4+Math.sin(i*.62),0,aura);e.castShadow=false;e.rotation.z=-.22
+     }
+    }
+    if(aura)aura.visible=wx==='Aurora';
+   }
+   if(aura?.visible)aura.position.set(j.x,0,j.z-8);
+   if(CUT.on||reduced||wx==='Clear'||wx==='Aurora')return;
+   clock+=dt;const rain=wx==='Rain'||wx==='Thunder';
+   if(clock<(rain?.045:wx==='Shooting stars'?2.8:.14))return;
+   clock=0;
+   for(let i=0;i<(rain?6:1);i++){
+    const x=j.x+Math.random()*16-8,z=j.z+Math.random()*12-8;
+    if(rain){
+     part(x,4,z,{vy:-9,vx:-1,s:.08,s1:.045,c:'#aee7ff',v:.44,f:3,a:.7});
+     if(!i)part(x,.08,z,{vy:.15,f:3,s:.1,s1:.38,v:.28,c:'#c5f3ff',a:.48})
+    }else if(wx==='Snow')part(x,4,z,{vy:-1.3,vx:.36,s:.13,c:'#fffafa',v:3,f:3});
+    else if(wx==='Mist')part(x,.2,z,{vx:.45,s:1.6,s1:2.6,a:.16,c:'#d7eeff',v:3,f:3});
+    else if(wx==='Breeze')part(x,1.6,z,{vx:2.5,vy:-.8,s:.13,c:'#d5ca65',v:1.8,f:1});
+    else for(let h=0;h<12;h++)part(j.x-5-h*.17,4+h*.05,j.z-6,{vx:7,vy:-2,s:.2-h*.014,c:'#fff7c0',v:1.35,f:3})
+   }
+   if(wx==='Thunder'&&Math.random()<.008){
+    const l=new T.PointLight('#acd4ff',12,13);m.c.add(l);l.position.set(j.x,6,j.z-4);setTimeout(()=>m.c.remove(l),200)
+   }
+  })
+ }
+ const moments=['The first call','Tea in the sunflowers','The rescue','The old move','Two sets of tracks','The last shelf'];
+ function memories(){return moments.filter((_,i)=>J.fl['fg'+i]>=3)}
+ function inbox(){
+  const lines=[['Rita','Your front door in Verdana is open. I left the kettle on.']];
+  if(J.fl.fg0>=3)lines.push(['André','It knew your voice! Now look for the others.']);
+  if(J.fl.fg0>=3)lines.push(['Market','One tea sample a day. Double on cold or wet days.']);
+  if(J.fl.via)lines.push(['Dona Aurora','Bring your oldest friend to the fountain in Vianela.']);
+  if(J.vi.geres)lines.push(['Edgar','A narrow opening at the western pool. Look for blue light.']);
+  if(J.fl.qui)lines.push(['Rita','Another shelf has a name. We are getting there.']);
+  if(J.fl.fim2)lines.push(['André','Rematch? I even have a new speech.']);
+  return lines.reverse()
+ }
+ function snap(){
+  ren.render(cena,lente);
+  const c=document.createElement('canvas'),src=ren.domElement;c.width=300;c.height=Math.round(300*src.height/src.width);
+  c.getContext('2d').drawImage(src,0,0,c.width,c.height);
+  const a=J.stellaPhotos??=[];
+  if(a.length>=6)return aviso('Album full. Remove a photo first.');
+  a.unshift({at:MAPA.id,pic:c.toDataURL('image/jpeg',.65)});grava();aviso('Photo saved','sparkle')
+ }
+ async function timeTogether(action){
+  const p=buddy(),j=MUNDO.jg;
+  if(!p||MUNDO.mt||MUNDO.semSeg)return aviso('Walk with a healthy partner first.');
+  const snack=action==='tea',k=snack?'teaAt':'petAt';
+  if(snack&&!J.it.cha)return aviso('You need Lemon Balm Tea.');
+  if((J.tp||0)-(p[k]??-100)<45)return aviso('Give your partner a moment.');
+  await CENA(async()=>{
+   const spot=[1,-1].map(s=>[j.x+s*1.15,j.z]).find(([x,z])=>!MUNDO.bate(x,z,.35));
+   if(!spot)return fala('','Find a little more room for the two of you.');
+   if(snack)J.it.cha--;
+   MUNDO.segPos=spot;j.vira(...spot);await MUNDO.cam((j.x+spot[0])/2,j.z,.68,.56,.7);
+   j.pose={ar:[-1.1,0,.2]};await pausa(.45);som.cria(p.n);
+   const fav=(p.n%2===0)===snack;
+   p[k]=J.tp||0;p.bond=Math.min(100,(p.bond||0)+(fav?6:3));
+   for(let i=0;i<12;i++)part(spot[0]+Math.random()-.5,1,spot[1],{vy:1,s:.19,c:'#ff99bb',f:1,v:1});
+   await fala('',NOM(p)+(snack?' takes a careful sip.':' leans into your hand.')+(fav?' That is a favourite.':'')+' Bond '+p.bond+'/100.')
+  })
+ }
+ const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+ function open(parent){
+  let page='home',photo=0;
+  new Tela({sel:'friend',html(s){
+   const p=buddy(),f=forecast(MAPA),a=J.stellaPhotos||[];
+   const msg=inbox();let title=MAPA.nome,body=['Morning','Afternoon','Evening','Night'][phase()]+' · '+f+(MAPA.dentro?'':' → '+forecast(MAPA,1));
+   let rows=[['friend','Partner'],['calls','Calls'+(Object.values(J.linkCalls||{}).includes('missed')?' •':'')],['news','Messages'],['memory','Memories · '+memories().length+'/6'],['snap','Take photo'],['album','Album · '+a.length+'/6'],['pin',J.stellaPin?.id===MAPA.id?'Clear marker':'Mark this spot']];
+   if(page==='home'&&J.fl.fg0===3&&J.lastWeatherCatch!==Math.floor(J.tp/90)&&visitor(MAPA))body+=' · Rare visitor in the grass';
+   if(page==='calls'){
+    title='Calls';rows=contacts.filter(([key])=>J.linkCalls?.[key]).map(([key,name])=>['dial_'+key,name+(J.linkCalls[key]==='missed'?' · Missed':'')]);
+    body=rows.length?'Choose a contact to call back.':'No calls yet.'
+   }
+   if(page==='friend'){title=p?NOM(p):'Team';body=p?'Bond '+(p.bond||0)+'/100 · Loves '+(p.n%2?'head pats':'tea'):'No active partner';rows=[['pet','Head pat'],['tea','Share tea × '+(J.it.cha||0)]]}
+   if(page==='news'){title='Messages';body=msg.map(([n,t])=>n+' — '+t).join('\n');rows=[]}
+   if(page==='memory'){title='Reunions';body=memories().join('\n')||'Call the first one by name.';rows=[]}
+   if(page==='album'){title='Album';body=a.length?(SITIO[a[photo].at]||a[photo].at):'Take a photo on your travels.';rows=a.length?[['next','Next photo'],['delete','Remove photo']]:[]}
+   if(page==='delete'){title='Remove this photo?';body='This cannot be undone.';rows=[['album','Keep it'],['erase','Remove']]}
+   if(page==='home'&&J.stellaPin){const q=J.stellaPin;body+='\n★ '+q.name+(q.id===MAPA.id?' · '+Math.round(Math.hypot(q.x-MUNDO.jg.x,q.z-MUNDO.jg.z))+' m away':'')}
+   const pic=page==='album'&&a[photo]?.pic;
+   return fnd()+topo('StellaLink','sparkle')+voltarB()+'<section style="position:absolute;top:15%;left:10%;width:80%;text-align:center"><strong style="font-size:32px">'+esc(title)+'</strong><div style="font-size:21px;white-space:pre-line;margin:12px auto 22px">'+esc(body)+'</div>'+(typeof pic==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(pic)?'<img style="max-height:'+H*.32+'px;max-width:85%" src="'+pic+'">':'')+'<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:720px;margin:auto">'+rows.map(([k,t])=>'<button data-a="'+k+'" style="border-radius:16px;text-align:center;padding:18px 4px;font-size:21px;background:'+(k===s?'#ffcd58;color:#132649':'#173766')+'">'+esc(t)+'</button>').join('')+'</div></section>'
+  },volta(){if(page==='home')this.fecha();else{page='home';this.sel='friend';this.pinta()}},
+  async on(k){
+   if(k.startsWith('dial_')){
+    const c=contacts.find(([key])=>'dial_'+key===k);
+    if(c&&J.linkCalls?.[c[0]]){await call(c,false);this.pinta()}return
+   }
+   if(k==='snap')snap();
+   else if(k==='pin'){J.stellaPin=J.stellaPin?.id===MAPA.id?null:{id:MAPA.id,name:MAPA.nome,x:MUNDO.jg.x,z:MUNDO.jg.z};grava()}
+   else if(k==='next')photo=(photo+1)%J.stellaPhotos.length;
+   else if(k==='erase'){J.stellaPhotos.splice(photo,1);photo=0;page='album';this.sel='next';grava()}
+   else if(k==='pet'||k==='tea'){this.fecha();parent.fecha();if(topoP()?.el.classList.contains('men'))topoP().volta();return timeTogether(k)}
+   else {page=k;this.sel=({calls:'dial_'+contacts.find(([key])=>J.linkCalls?.[key])?.[0],friend:'pet',album:'next',delete:'album'})[k]||'volta'}
+   this.pinta()
+  }})
+ }
+ function spot(m,x,z,verbo,f,on=()=>true){
+  brilhoQ(m,x,z,'#ffe09a',()=>!on(),.9);m.ativ.push({x,z,verbo,f,ligado:on})
+ }
+ // Travelling stalls and pairs practising in the squares.
+ const markets={verdana:[-6.4,5.86],vianela:[-9,9],aveira:[3,6],ribera:[6,3],combarra:[-6,3],lindora:[5,4]};
+ for(const [id,[x,z]] of Object.entries(markets)){
+  const people=GENTE[id];
+  GENTE[id]=()=>{
+   const list=people?.()||[];
+   if(MAPA?.id!==id||!J.fl.fg0||J.fl.fg0<3)return list;
+   const occupied=list.map(q=>[q.x,q.z]);
+   const safe=(a,b)=>MAPA.livre(a,b)&&!MAPA.nada(a,b)&&!MAPA.col.some(c=>c.x0!=null?a>c.x0-.55&&a<c.x1+.55&&b>c.z0-.55&&b<c.z1+.55:Math.hypot(a-c.x,b-c.z)<c.r+.55)&&!occupied.some(([u,v])=>Math.hypot(a-u,b-v)<1.65)&&!MAPA.portas.some(p=>p.r?Math.hypot(a-p.x,b-p.z)<2:a>p.x0-1&&a<p.x1+1&&b>p.z0-1&&b<p.z1+1);
+   const find=(u,v)=>{
+    for(let i=0;i<28;i++){
+     const a=u+Math.cos(i*2.4)*i*.12,b=v+Math.sin(i*2.4)*i*.12;
+     if(safe(a,b)){occupied.push([a,b]);return [a,b]}
+    }
+   };
+   const pitch=find(x,z);
+   if(pitch)list.push({k:'teaStand',id:913,n:'Tea seller',x:pitch[0],z:pitch[1],ry:0,fica:1,_v:1,q:()=>1,f:async()=>{
+    if(phase()===3)return fala('Tea seller','Back at dawn. The kettle needs sleep too.');
+    if(J.linkTea===day())return fala('Tea seller','Come back tomorrow for another sample.');
+    const cold=['Snow','Rain','Thunder'].includes(forecast(MAPA));
+    J.linkTea=day();await MUNDO.recebe('cha',cold?2:1)
+   }});
+   if(id==='verdana')return list;
+   const one=find(-x,z),two=one&&find(one[0]+2.1,one[1]);
+   if(one&&two&&Math.hypot(two[0]-one[0],two[1]-one[1])<3){
+    for(const [i,[u,v]] of [one,two].entries()){
+     const other=i?one:two;
+     list.push({k:'play'+i,id:i?16:56,n:B[i?16:56][0],x:u,z:v,ry:Math.atan2(other[0]-u,other[1]-v),fica:1,f:()=>fala('',phase()===3?'They are resting after a long day.':'They take turns practising their feints.')})
+    }
+   }
+   return list
+  }
+ }
+ function street(m){
+  if(!markets[m.id])return;
+  let clock=0,turn=0;
+  m.sinc.push(dt=>{
+   if(MAPA!==m||BAT||CUT.on||topoP())return;
+   const seller=MUNDO.npc('teaStand')?.a;
+   if(seller)seller.ry=phase()===3?PI:0;
+   if(phase()===3||reduced)return;
+   clock+=dt;
+   if(clock>3){
+    clock=0;
+    const a=MUNDO.npc('play'+turn)?.a,b=MUNDO.npc('play'+(1-turn))?.a;
+    if(!a||!b)return;
+    turn=1-turn;a.vira(b.x,b.z);b.vira(a.x,a.z);
+    for(let i=0;i<6;i++)part(a.x,.65,a.z,{vx:(b.x-a.x)*2,vy:.04+i*.12,vz:(b.z-a.z)*2,s:.13,c:turn?'#fff189':'#8de6ff',f:1,v:.48})
+   }
+  })
+ }
+ const hook=Mapa.prototype.acaba;
+ Mapa.prototype.acaba=function(...args){
+  if(!this.hasLink&&!this.id.startsWith('ar_')){
+   this.hasLink=true;sky(this);street(this);
+   if(this.id==='verdana')spot(this,-13.6,10.96,'Home',()=>MUNDO.vai('casaJusta2',0,2.4,Math.PI),()=>J.fl.fg0>=3);
+   if(this.id==='geres'){
+    spot(this,-41,-28,'Explore',()=>MUNDO.vai('eco2',0,3.8,Math.PI));
+    spot(this,-39.5,-57.7,'Look out',()=>CENA(async()=>{await MUNDO.cam(-39,-50,1.72,1.1,1.3);await legenda('No footsteps. Just the lake remembering the sky.',2600)}));
+    spot(this,35,-20,'Dive',async()=>{
+     if(!J.eq.some(p=>p.hp&&B[p.n][1].includes('Water')))return fala('','Bring a Water partner to explore the drowned village.');
+     await MUNDO.vai('sino2',0,3.8,Math.PI)
+    });
+   }
+   if(this.id==='vianela')spot(this,0,-3.9,'Remember',async()=>{
+    const p=buddy();if(!p||!J.mem?.hall.some((q,i)=>q.n===p.n&&J.fl['fg'+i]>=3))return fala('','Bring an old friend from Verdana.');
+    await CENA(async()=>{MUNDO.segPos=[1.35,-4.18];await MUNDO.cam(0,-5,.84,.7,1);som.cria(p.n);await legenda('Ten years ago, everybody sang here. Today it only takes two.',3800);if(!J.fl.duet){J.fl.duet=1;p.bond=Math.min(100,(p.bond||0)+10)}})
+   });
+  }
+  return hook.apply(this,args)
+ };
+ MAPAS.casaJusta2=()=>{
+  const m=sala('casaJusta2',{nome:'Home by the water',w:11,d:8,piso:'mad',mus:'vianela',sai:['verdana',-13.6,11.65,0],par:'#ffedce'}),g=m.g;
+  const wood=cor('#895033'),cloth=cor('#167e87');
+  cx(7,.09,.75,wood,0,1,-3.36,g);m.bloco(-3.6,-4,3.6,-2.9);
+  for(let i=0;i<6;i++){
+   const x=-2.75+i*1.1;cx(.91,1,.12,wood,x,2.1,-3.82,g);cx(.76,.85,.12,cor('#162f51'),x,2.1,-3.72,g);
+   if(J.fl['fg'+i]>=3){const star=estrela3D('#ffc353');star.position.set(x,2.1,-3.5);star.scale.setScalar(.29);g.add(star)}
+  }
+  for(let i=0;i<J.ins&&i<8;i++)mesh(new T.CylinderGeometry(.24,.24,.1,6),cor('#ffd865'),i*.82-2.85,1.14,-3.32,g);
+  cx(3.2,.46,1.4,cloth,-3.46,.3,1,g);cx(3.2,.78,.28,cloth,-3.46,.79,.43,g);m.bloco(-5,0,-1.85,1.73);
+  const rugs=['#af4541','#267e81','#704c99'],rug=cor(rugs[J.rug||0]);cx(3.2,.04,3.55,rug,0,.024,.33,g).userData.vivo=1;
+  m.sinc.push(()=>rug.color.set(rugs[J.rug||0]));
+  for(let i=0;i<2;i++){
+   const x=i?4.5:-4.5;
+   cx(1.38,1.77,.12,cloth,x,2.13,-3.82,g);
+   for(const s of [-1,1])for(const a of [-1,1])cx(.53,.69,.08,cor('#a5e3f4'),x+s*.31,2.13+a*.39,-3.72,g);
+   cx(1.58,.1,.36,wood,x,1.2,-3.64,g)
+  }
+  cx(1.86,.11,1.32,wood,3.8,.78,2.29,g);m.bloco(2.85,1.61,4.75,2.95);
+  for(const x of [3.04,4.56])for(const z of [1.79,2.79])cx(.11,.76,.11,wood,x,.38,z,g);
+  for(const x of [3.5,4.12])mesh(new T.CylinderGeometry(.13,.1,.21,12),cor('#f3e8cd'),x,.94,2.29,g);
+  spot(m,1.75,.7,'Decorate',async()=>{J.rug=((J.rug||0)+1)%3;await fala('','New rug. The best spot in the house.')});
+  spot(m,-1.55,1,'Rest',async()=>{curaT();MUNDO.segue();J.tp=Math.ceil(((J.tp||0)+1)/180)*180;await fala('','You rest until the light changes.')});
+  spot(m,0,-2.55,'Memories',()=>fala('',memories().join(' · ')||'Six empty frames.'));
+  return m.acaba()
+ };
+ GENTE.casaJusta2=()=>J.cx.slice(0,3).map((p,i)=>({k:'guest'+i,n:NOM(p),id:p.n,shiny:SV(p),x:[-3.85,3.05,3.7][i],z:[-1.5,-1.45,.65][i],ry:0,f:()=>fala('',NOM(p)+' picked a sunny spot.')})); 
+ for(const id of ['eco2','sino2']){
+  const wet=id==='sino2';
+  MAPAS[id]=()=>{
+   const m=sala(id,{nome:wet?'The sunken bell':'Behind the falls',mus:'santuario',luz:'abismo',w:12,d:10,piso:'laje',par:wet?'#175775':'#374259',sai:wet?['geres',34,-20,Math.PI]:['geres',-40,-27,Math.PI]});
+   for(const s of [-1,1])for(let i=0;i<8;i++){
+    const x=s*(4.8+.44*Math.sin(i)),z=i-4;
+    mesh(new T.IcosahedronGeometry(1,1),cor('#36495f'),x,0,z,m.g).scale.y=1.6;m.roda(x,z,.95,2);
+    mesh(new T.OctahedronGeometry(.38),cor('#58cfdf',{emissive:'#216788'}),x,1.57,z,m.g).scale.y=1.9
+   }
+   const g=m.g,brass=cor('#d89944'),rock=cor('#486478');
+   if(wet){
+    for(const x of [-4.3,0,4.3]){
+     for(const side of [-1,1])mesh(new T.CylinderGeometry(.24,.34,2.4,10),rock,x+side*1.94,1.2,-4.65,g);
+     mesh(new T.TorusGeometry(1.94,.26,8,24,PI),rock,x,2.4,-4.65,g);
+    }
+    for(const x of [-3.6,0,3.6]){
+     const y=x?1.62:2.16;
+     const bell=mesh(new T.LatheGeometry([[.08,1.18],[.47,1],[.58,.84],[.72,.24],[.94,.06],[.94,0],[.64,0]].map(q=>new T.Vector2(...q)),18),brass,x,y,-4.08,g);
+     bell.scale.setScalar(x?.7:1);mesh(new T.SphereGeometry(.19,10,8),brass,x,y-.06,-4.08,g);
+    }
+    for(let i=0;i<8;i++)cx(8.7,.015,.29,cor(i%2?'#20879c':'#175c7e'),0,.03,-3.6+i,g);
+    m.sinc.push(dt=>{if(MAPA===m&&Math.random()<dt*4)part(Math.random()*7-3.5,.1,-3.7,{vy:1,s:.12,v:3,f:3,c:'#8cfaff'})})
+   }else{
+    for(const x of [-3,3]){
+     for(let i=0;i<6;i++)cx(.33,4,.11,cor(i%2?'#47b9d1':'#97edfa'),x+i*.32-.8,2,-4.82,g);
+     mesh(new T.CylinderGeometry(1.46,1.46,.06,24),matAgua('#28afca'),x,.04,-3.8,g).userData.vivo=1;
+     m.sinc.push(dt=>{if(MAPA===m&&Math.random()<dt*8)part(x+Math.random()-.5,.2,-4.1,{vy:.54,s:.3,s1:.8,v:.9,c:'#baf6ff',f:3})})
+    }
+    for(let i=-6;i<=6;i++)mesh(new T.ConeGeometry(.42,.8+Math.cos(i*3)*.65,7),rock,i*.74,3.56,-4.52,g).rotation.z=PI
+   }
+
+   for(let i=0;i<3;i++){
+    const x=(wet?[0,-2.7,2.7]:[-2.7,2.7,0])[i],z=x===0?-3:0;
+    mesh(new T.CylinderGeometry(.46,.51,.5,8),cor('#5298a2'),x,.25,z,m.g);
+    spot(m,x,z,wet?'Ring':'Echo',async()=>{
+     const f=J.fl;if(f[id]>=3)return;
+     if(i!==(f[id]||0))return fala('',wet?'Start under the largest bell. Then west, then east.':'Follow the echoes from left to right, then north.');
+     f[id]=i+1;som.notaMemoria?.(320+i*96,.6);
+     if(i===2){await MUNDO.recebe(wet?'guia':'cha',2);await fala('',wet?'The bell rings over the village again.':'The echo follows you out into daylight.')}
+    },()=>!(J.fl[id]>i))
+   }
+   return m.acaba()
+  };GENTE[id]=()=>[]
+ }
+ return {open,forecast,ring,visitor}
+})();
