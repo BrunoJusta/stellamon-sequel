@@ -451,6 +451,43 @@ const StellaLink=(()=>{
   if(!J.s2||m.dentro||!visitors[wx]||!m.erva.some(e=>!e.ag))return;
   return visitors[wx].find(n=>!m.erva.some(e=>TAB[e.tab]?.some(row=>row[0]===n)))
  }
+ // Field visitors use the existing NPC interaction, then the normal wild battle.
+ const guestKey='link_weather';
+ let poll=0,quiet=0,where=null;
+ function field(m,dt,wx){
+  const slot=Math.floor(J.tp/90),j=MUNDO.jg;
+  if(where!==m){where=m;quiet=0;poll=0}
+  const a=MUNDO.npc(guestKey);
+  if(a&&(a.slot!==slot||a.wx!==wx||Math.hypot(j.x-a.x,j.z-a.z)>26))MUNDO.tiraNpc(guestKey);
+  if(CUT.on||BAT||MUNDO.ocup||topoP()||J.fl.calada||!J.fl.s2a||J.fl.fg0!==3){quiet=0;return}
+  quiet=j.v>0?0:quiet+dt;
+  if(quiet>2.5&&!MUNDO.mt){quiet=0;ring();if(ringing)return}
+  if(a){
+   if(a.a&&!reduced&&Math.random()<dt*3)part(a.x,a.a.alt+.25,a.z,{f:1,s:.22,c:'#80efff',vy:.36,v:.64});
+   return
+  }
+  poll-=dt;if(poll>0||J.lastWeatherCatch===slot||!buddy())return;
+  poll=1;
+  const n=visitor(m,wx);if(!n)return;
+  for(const e of m.erva){
+   if(e.ag||Math.hypot(Math.max(e.x0-j.x,0,j.x-e.x1),Math.max(e.z0-j.z,0,j.z-e.z1))>13)continue;
+   const level=TAB[e.tab]?.find(row=>COND(row,0));if(!level)continue;
+   for(let i=0;i<24;i++){
+    const x=e.x0+Math.random()*(e.x1-e.x0),z=e.z0+Math.random()*(e.z1-e.z0),d=Math.hypot(x-j.x,z-j.z);
+    if(d<4||d>14||!e.on(x,z)||MUNDO.bate(x,z,.45)||!m.livre(x,z))continue;
+    const p=cria(n,rnd1(level[1],level[2]));p.weatherMet=wx;
+    void MUNDO.poeNpc({k:guestKey,id:n,n:B[n][0],x,z,ry:Math.atan2(j.x-x,j.z-z),slot,wx,fixo:1,shiny:SV(p),longe:1.9,
+     f:async()=>{
+      if(!buddy()||MAPA!==m||forecast(m)!==wx||Math.floor(J.tp/90)!==slot||J.lastWeatherCatch===slot)return;
+      MUNDO.tiraNpc(guestKey);J.lastWeatherCatch=slot;
+      const result=await combate({tipo:'selvagem',eq:[p]});
+      if(result==='perdeu')return MUNDO.derrota();
+      await MUNDO.segue()
+     }});
+    return
+   }
+  }
+ }
  function sky(m){
   if(m.dentro)return;
   let clock=0,wx='',aura=null;
@@ -460,7 +497,7 @@ const StellaLink=(()=>{
     if(!m.linkStar){m.linkStar=estrela3D('#ffc74e');m.linkStar.scale.setScalar(.23);m.c.add(m.linkStar)}
     m.linkStar.visible=true;m.linkStar.position.set(J.stellaPin.x,1.6,J.stellaPin.z)
    }else if(m.linkStar)m.linkStar.visible=false;
-   const now=forecast(m),j=MUNDO.jg;
+   const now=forecast(m),j=MUNDO.jg;field(m,dt,now);
    if(now!==wx){
     if(wx&&!CUT.on&&!topoP())aviso(now,'sparkle');
     wx=now;
