@@ -470,7 +470,7 @@ const VILAS={};
 const vAberta=c=>!!(f_()[c.flag]>=c.fim||J.ins>=c.ins||(typeof TESTE!='undefined'&&TESTE));
 const vRefaz=async id=>{const j=MUNDO.jg;await MUNDO.esquece(id);await MUNDO.vai(id,j.x,j.z,j.ry,{rapido:1,semMus:1})};
 /* marca de coisa a ver: um brilho a rodar por cima, que se apaga depois de vista */
-const brilhoQ=(m,x,z,c,feito,y=1.05)=>{const es=mesh(new T.OctahedronGeometry(.16),new T.MeshBasicMaterial({color:c}),x,y,z,m.c);es.scale.set(.7,1.2,.25);es.userData.vivo=1;m.sinc.push(dt=>{const f=feito();es.visible=!f;es.rotation.y+=dt*2.4;es.position.y=y+Math.sin(performance.now()/380+x)*.08;if(!f&&Math.random()<dt*5)part(x+(Math.random()-.5)*.5,.5,z+(Math.random()-.5)*.3,{vy:1.1,f:0,s:.3,s1:.7,c,a:.7,v:1.2})})};
+const brilhoQ=(m,x,z,c,feito,y=1.05)=>{const es=mesh(new T.OctahedronGeometry(.16),new T.MeshBasicMaterial({color:c}),x,y,z,m.c);es.scale.set(.7,1.2,.25);es.userData.vivo=1;m.sinc.push(dt=>{const f=feito()||!!MUNDO.filme;/* nas cenas não aparece nem solta brilho */es.visible=!f;es.rotation.y+=dt*2.4;es.position.y=y+Math.sin(performance.now()/380+x)*.08;if(!f&&Math.random()<dt*5)part(x+(Math.random()-.5)*.5,.5,z+(Math.random()-.5)*.3,{vy:1.1,f:0,s:.3,s1:.7,c,a:.7,v:1.2})})};
 function vila(c){VILAS[c.id]=c;const Z=TROCOS.find(t=>t.id==c.ult),ts=Z.para.slice(1);Z.para=[c.id,0,15.6,PI];Z.placaFim=c.placaAntes;
  const R=troco({id:c.rid,base:c.base,nome:c.rnome,sub:c.rsub,tab:c.tab,niv:Z.niv,o:c.o,placa:c.rplaca,placaFim:c.rplacaFim,pernas:2,itens:c.ritens,gente:c.rgente});R.de=[c.id,0,-15.6,0];R.para=[c.terra,...ts];
  const t0=MAPAS[c.terra];MAPAS[c.terra]=()=>{const m=t0();for(const p of m.portas){let pm;try{pm=p.m}catch(e){}if(pm==c.ult)Object.assign(p,{m:c.rid,sx:R._sai[0],sz:R._sai[1],ry:0})}return m};

@@ -24,7 +24,7 @@ junta('liga',f=>f.qui&&!f.fim2&&!f.rtL,()=>noite('rtL',-9.5,7.6,-.4,async(r,j,P)
  await fala('Rita','You can\'t sleep either.');
  await fala('Justa','No.');
  await fala('Rita','Look. Over the hill. It walks past at about this time. I\'ve been waving.');
- S.filme.move([-9.5,.8,11.4],[-9.5,7,-3],48,2.6);await pausa(2.8);S.filme.move(...P(-.3,0,2.8),30,2.6);await pausa(1.4);
+ /* agora vê-se mesmo passar */const ur=await S.filme.ursaCeu(-22,21,-44,10,1.2);S.filme.move([-9.5,.8,11.4],[-10.5,9.5,-14],50,2.6);await pausa(3.6);S.filme.move(...P(-.3,0,2.8),30,2.6);await pausa(1.4);ur.tira();
  await fala('Rita','I was proud of you before all this, you know. I was proud of you when you couldn\'t get into the shop in Vianela, because the door said "pull".');
  await fala('Justa','It was stiff.');
  await fala('Rita','It said "pull", Justa.');

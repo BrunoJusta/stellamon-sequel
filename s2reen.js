@@ -7,7 +7,7 @@
 const tapado=(ax,az,x,z,h,fora)=>{let p=0;for(let t=.25;t<=1.01;t+=.15){const X=ax+(x-ax)*t,Z=az+(z-az)*t;for(const c of MAPA.col){if(c.off||(c.h??1)<.8)continue;if(c.x0!=null?(X>c.x0-.35&&X<c.x1+.35&&Z>c.z0-.35&&Z<c.z1+.35):Math.hypot(X-c.x,Z-c.z)<c.r+((c.h??1)>2?.9:.4))p+=3}for(const n of[...MUNDO.npcs.map(q=>q.a),JS()])if(n&&!fora.includes(n)&&Math.hypot(X-n.x,Z-n.z)<.55+(n.raio||0)*.5)p+=2}return p};
 const angulo=(ax,az,D,h,fora,pref,larg)=>{let me=null,mp=1e9;for(let i=0;i<16;i++){const q=i*PI/8,d=Math.abs(Math.atan2(Math.sin(q-pref),Math.cos(q-pref)));if(d>larg+.01)continue;const x=ax+Math.sin(q)*D,z=az+Math.cos(q)*D,p=tapado(ax,az,x,z,h,fora)+d*.6+(Math.cos(q)<-.3?.5:0);if(p<mp){mp=p;me=[x,z]}}return me||[ax,az+D]};
 /* grande plano de uma pessoa ou de um Stellamon */
-F.rosto=(a,f=30,l=.55)=>{const h=a.gente?1.55:Math.max(.55,a.alt),D=a.gente?2.5:1.5+h*1.35+(a.raio||.4)*.8,[x,z]=angulo(a.x,a.z,D,h,[a],a.ry+l,.8);F.corta([x,h*(a.gente?.9:.72)+.12,z],[a.x,h*(a.gente?.8:.55),a.z],f);F.move([a.x+(x-a.x)*.88,h*(a.gente?.88:.68)+.1,a.z+(z-a.z)*.88],[a.x,h*(a.gente?.82:.56),a.z],f,6)};
+F.rosto=(a,f=30,l=.55)=>{const y0=a.gente||a._b!=null?0:Math.max(0,a.i.position.y),h=a.gente?1.55:Math.max(.55,a.alt)+y0*1.25,D=a.gente?2.5:1.5+h*1.35+(a.raio||.4)*.8,[x,z]=angulo(a.x,a.z,D,h,[a],a.ry+l,.8);F.corta([x,h*(a.gente?.9:.72)+.12,z],[a.x,h*(a.gente?.8:.55),a.z],f);F.move([a.x+(x-a.x)*.88,h*(a.gente?.88:.68)+.1,a.z+(z-a.z)*.88],[a.x,h*(a.gente?.82:.56),a.z],f,6)};
 /* os dois no mesmo plano, de lado */
 F.dois=(a,b,f=36,q=1,alt=1.35)=>{const ax=(a.x+b.x)/2,az=(a.z+b.z)/2,L=Math.hypot(a.x-b.x,a.z-b.z),D=(2.9+L*1.05+(Math.max(a.raio||0,b.raio||0))*1.2)*q,e=Math.atan2(b.x-a.x,b.z-a.z),p1=angulo(ax,az,D,1.4,[a,b],e+PI/2,.9),p2=angulo(ax,az,D,1.4,[a,b],e-PI/2,.9),t=p=>tapado(ax,az,p[0],p[1],1.4,[a,b])-(p[1]-az)*.15,[x,z]=t(p1)<=t(p2)?p1:p2;F.corta([x,alt,z],[ax,.82,az],f);F.move([ax+(x-ax)*.8,alt*.92,az+(z-az)*.8],[ax,.8,az],f*.94,7)};
 /* uma luz desce do céu e entra no Stellamon */
@@ -98,5 +98,5 @@ const cinza=new T.Color('#8f9ab0');S.perdidos=dt=>{if(typeof MAPA=='undefined'||
 {const p0=MUNDO.passo;MUNDO.passo=dt=>{p0(dt);S.perdidos(dt)}}
 /* no diário: quantos faltam e onde anda o mais próximo */
 {const h0=Historias.diario;Historias.diario=q=>{let s=h0(q)||'';if(!J?.s2||(f_().fg0||0)<3||!/^(stories|open)$/.test(q))return s;const L=lista(),F_=ROTAS(),r=L.map((m,i)=>[m,nada_(m.n)?PORTOS[i%PORTOS.length]:F_[i%F_.length]]).filter(([m])=>!f_()[m.f]);if(!r.length)return s;const nmR=[...new Set(r.map(e=>TROCOS.find(t=>t.id==e[1])?.nome||SITIO[e[1]]))].slice(0,3).join(', ');return s+`<div class="pedido"><div><b>Old friends on the road</b><small>${L.length-r.length} of ${L.length} came home</small><div style="margin:7px 0">Somebody has seen them around ${nmR}.</div></div></div>`}}
-S.lista=lista;
+S.lista=lista;F.nome=nomeC;F.salto=salto;F.cor=cor;
 })();
