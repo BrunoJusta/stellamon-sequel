@@ -44,8 +44,8 @@ const cria2=()=>f_().cria==127?109:127,linha2=l=>idade(cria2(),l);
 const faisca=(a,c='#fff6c0')=>{for(let k=0;k<26;k++)part(a.x+(Math.random()-.5)*1.6,3+Math.random()*1.6,a.z+(Math.random()-.5)*1.6,{vy:-1.2,f:2.4,s:.16,c,v:1.6})};
 const rouba=(a,b)=>{for(let k=0;k<34;k++)part(a.x+(Math.random()-.5)*.8,.4+Math.random()*1.4,a.z+(Math.random()-.5)*.8,{vx:(b.x-a.x)*.7,vz:(b.z-a.z)*.7,vy:.6+Math.random(),f:1,s:.26,c:k%3?'#ffe9a8':'#bfe6ff',v:1.3,t:-k*.02})};
 /* ---- os amigos que voltam ---- */
-const volta=async(i,l)=>{const m=ME()[i],n=m.n,a=A('fg'+i);if(a)await MUNDO.cam((JS().x+a.x)/2,(JS().z+a.z)/2,.72,.56,.8);if(a){a.vira(JS().x,JS().z);JS().vira(a.x,a.z)}await fala('Justa',`${nm(m)}.`);await pausa(.6);som.cria(n);if(a)faisca(a);await legenda('A light came down slowly, as if it was making sure of the address.',3000);som.fx('captou');
- const c=cria(n,l,{iv:22,s:m.shiny?1:0,sx:m.sex||undefined,na:m.nature||undefined});c.oldFriend=i+1;if(m.nick)c.ap=m.nick;c.onde=m.caught||'';if(n===190&&m.mask)c.mascara=m.mask;J.dx[n]=2;const cheia=J.eq.length>5;(cheia?J.cx:J.eq).push(c);f_()['fg'+i]=3;sai('fg'+i);await fala('',`${nm(m)} remembers you. ${nm(m)} came back.${cheia?' Your team is full, so it will wait in the Box.':''}`);grava()};
+const volta=async(i,l)=>{const m=ME()[i],n=m.n,a=A('fg'+i);if(a&&S.reencontro)await S.reencontro(a,m,i);
+ const c=cria(n,l,{iv:22,s:m.shiny?1:0,sx:m.sex||undefined,na:m.nature||undefined});c.oldFriend=i+1;if(m.nick)c.ap=m.nick;c.onde=m.caught||'';if(n===190&&m.mask)c.mascara=m.mask;J.dx[n]=2;const cheia=J.eq.length>5;(cheia?J.cx:J.eq).push(c);f_()['fg'+i]=3;sai('fg'+i);await fala('',`${nm(m)} came back.${cheia?' Your team is full, so it will wait in the Box.':''}`);grava()};
 const FG=[null,
 {map:'r10b',l:21,onde:'Golden Plains',d:'Something cries among the sunflowers there. It won\'t come near people.',f:async()=>{const m=ME()[1],n=nm(m);await fala('',`${n} is hiding in the tall gold grass. When you step closer, it steps back. It looks hungry.`);const q=await fala('','What will you do?',{esc:[J.it.cha?'Leave some tea and sit down':'Sit down and wait','Step back']});if(q)return;if(!J.it.cha)return fala('','You sit for a long time. It watches you. It would come for something warm to drink. You have no Lemon Balm Tea. Try a striped awning in town.');J.it.cha--;await cena(async()=>{await cortina(1,.5);await legenda('You put the cup down, sat with your back to it, and talked about nothing. The weather. The road. Vianela.',4200);await cortina(0,.5);await fala('','The cup is empty. Something is breathing behind your shoulder.');await volta(1,21)})}},
 {map:'r7d',l:31,onde:'Dune Boardwalk',d:'Two people in grey have been seen cornering a Stellamon between Cape Ondaria and Aveira.',f:async()=>{const m=ME()[2],n=nm(m);await cena(async()=>{const a=await traz('s1',SN[0],'Snuffer',-1.8,-1.2),b=await traz('s2',SN[1],'Snuffer',1.8,-1.2);await fala('Snuffer','Easy. It\'s nearly done. This one held on to its light harder than the others.');await fala('Snuffer','Who\'s that? Oh. It\'s HIM. It\'s the one it was holding on to.')});if(!await luta('Snuffers',SN,eqN([[94,30],[27,30],[157,31],[37,31]]),{mus:'ordem',fim:'It bit me. It doesn\'t know who you are and it still bit me for you.'})){sai('s1','s2');return}sai('s1','s2');await cena(async()=>{await fala('',`${n} stands between you and the path they ran down. It isn't sure why.`);await volta(2,31)})}},
@@ -408,7 +408,7 @@ const mo0=SEQ.monta;SEQ.monta=M=>{mo0(M);SEQ.arranja()};
  for(let i=1;i<=4;i++)FG[i].f=trial(i,FG[i].f);
  const end=S.final;S.final=()=>J.tr.q_t1&&J.tr.q_t2?trial(5,end)():end();
 }
-S.u={traz,cena,sai,eqN,perto,faisca,rouba,ins,A,JS,SN,MT,PV};S.linha=linha2;
+S.u={idade,traz,cena,sai,eqN,perto,faisca,rouba,ins,A,JS,SN,MT,PV};S.linha=linha2;
 return S})();
 
 

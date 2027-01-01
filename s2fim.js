@@ -95,9 +95,9 @@ S.final=async op=>{const f=f_(),rever=!!op?.rever,m5=ME()[5],n5=m5?nm(m5):'';
   som.toca('titulo');F.sos(1);F.corta([-1.2,.8,-4.4],[0,3.2,-11],58);F.move([-.3,1.1,-1.2],[0,7.5,-9.6],60,7);L.some=.35;vai('vai',1,8);vai('luz',8,8);await legenda('Then they went home, and everybody in Stella came out into the street to shout them in.',5200);await pausa(1);
 
   /* ---- três sítios, três regressos ---- */
-  const volta={id:MAPA.id};await cortina(1,.6);const guarda=[J.pos&&J.pos.slice(),MUNDO.ultimo];limpaParcial();MUNDO.semChega=1;
+  const volta={id:MAPA.id};await cortina(1,.6);const guarda=[J.pos&&J.pos.slice(),MUNDO.ultimo];limpaParcial();MUNDO.semChega=MUNDO.tapa=1;
   try{for(const c of CASAS)await regresso(c)}finally{MUNDO.semChega=0}
-  await MUNDO.vai('quieto',0,-3.3,PI,{semMus:1,rapido:1});await cortina(1,0);MUNDO.ultimo=guarda[1];
+  await MUNDO.vai('quieto',0,-3.3,PI,{semMus:1,rapido:1});MUNDO.tapa=0;MUNDO.ultimo=guarda[1];
 
   /* ---- a Bruma ---- */
   const q=await poeTodos(),V_=q.v;V_.poe(1.3,-7.3);V_.vira(2.7,-10.3);q.a.poe(2.4,-2);await luzes();Object.assign(L,{voo:1,corpo:1,some:1,vai:0,luz:16});await ursa();MAPA.luzes.visible=false;L.m.visible=false;ceu('noite');
@@ -129,7 +129,7 @@ S.final=async op=>{const f=f_(),rever=!!op?.rever,m5=ME()[5],n5=m5?nm(m5):'';
   q.a.vira(q.j.x,q.j.z);F.corta([1.25,1.45,-3.9],[2.4,1.35,-2],32);await fala('André','Right! Good! So. Justa. Eight Badges. I\'ve been Champion for nine years, and every single day somebody says, "Yes, but did you ever beat HIM?"');
   await fala('André','Algaria. Up the hill. Bring everyone. I\'m going to be UNBEARABLE.')});
  if(!rever)f.qui=1;
- }finally{fecha();MUNDO.segPos=null;if(MAPA.id=='quieto'){JS().pose=null;if(Math.abs(JS().z)>14)JS().poe(0,-3.3,PI);await MUNDO.refaz()}grava()}};
+ }finally{if(MUNDO.tapa){MUNDO.tapa=0;cortina(0,.2)}fecha();MUNDO.segPos=null;if(MAPA.id=='quieto'){JS().pose=null;if(Math.abs(JS().z)>14)JS().poe(0,-3.3,PI);await MUNDO.refaz()}grava()}};
 const limpaParcial=()=>{luzesFora();ursaFora()};
 
 /* ---- os regressos: gente a receber a luz dela ---- */
@@ -137,7 +137,7 @@ const CASAS=[
  {m:'ribera',p:[-.6,2.4],id:935,n:'Gustavo',s:75,nome:'Zékurog',t:'In Ribera, Zékurog looked up from a page of calculus.',d:'ZÉ! It\'s ME! It\'s GUS!'},
  {m:'tagira',p:[9,7],id:913,n:'Trainer',s:'Woofin',nome:'',t:'Outside the clinic in Tagira, four hundred and eleven people started running.',d:'She knows me! She KNOWS me!',mais:1},
  {m:'algaria',p:[2,9],id:911,n:'Boy',s:'Ameep',nome:'',t:'On the beach in Algaria, somebody was five years late for dinner.',d:'You\'re home! MUM! He\'s HOME!'}];
-const regresso=async c=>{if(CUT.salta)return;if(typeof c.s=='string')c.s=+Object.keys(B).find(k=>B[k]?.[0]==c.s)||39;await MUNDO.vai(c.m,c.p[0],c.p[1],0,{semMus:1,rapido:1});await cortina(1,0);const j=JS(),seg=MUNDO.seg;j.o.visible=false;MUNDO.semSeg=1;ceu('noite');const[x,z]=S.perto(c.p[0],c.p[1]),[x2,z2]=S.perto(x+2.4,z-.3,[[x,z]]);for(const n of[...MUNDO.npcs])if(n.a&&Math.hypot(n.a.x-x,n.a.z-z)<3.4)MUNDO.tiraNpc(n.k);
+const regresso=async c=>{if(CUT.salta)return;if(typeof c.s=='string')c.s=+Object.keys(B).find(k=>B[k]?.[0]==c.s)||39;await MUNDO.vai(c.m,c.p[0],c.p[1],0,{semMus:1,rapido:1});const j=JS(),seg=MUNDO.seg;j.o.visible=false;MUNDO.semSeg=1;ceu('noite');const[x,z]=S.perto(c.p[0],c.p[1]),[x2,z2]=S.perto(x+2.4,z-.3,[[x,z]]);for(const n of[...MUNDO.npcs])if(n.a&&Math.hypot(n.a.x-x,n.a.z-z)<3.4)MUNDO.tiraNpc(n.k);
  const a=(await MUNDO.poeNpc({k:'rgA',id:c.id,n:c.n,x,z,ry:PI/2,fixo:1,_cp:1,_v:1})).a,b=(await MUNDO.poeNpc({k:'rgB',id:c.s,n:c.nome,x:x2,z:z2,ry:.6,fixo:1,shiny:0})).a,ex=[];if(c.mais)for(const[i,d]of[[912,-1.1],[914,-2.2]].entries()){const[X,Z]=S.perto(x+d[1],z-1-i*.5,[[x,z],[x2,z2]]);ex.push((await MUNDO.poeNpc({k:'rgC'+i,id:d[0],n:'Trainer',x:X,z:Z,ry:PI/2,fixo:1,_v:1})).a)}
  const mx=(x+x2)/2,mz=(z+z2)/2,g=new T.Mesh(new T.SphereGeometry(.1,12,9),new T.MeshBasicMaterial({color:'#fff3c8'})),l=new T.PointLight('#ffe2a0',9,7,1.5);g.add(l);g.position.set(x2-1,8,z2-2);MAPA.c.add(g);const e=PE?6.2:4.9;F.corta([mx+.9,1.5,mz+e],[mx,1.5,mz],36);F.move([mx+.3,1.25,mz+e*.84],[mx,.85,mz],33,5.5);await cortina(0,.5);const lg=legenda(c.t,4300);await anima(2.3,k=>{g.position.set(le(x2-1,x2,k),le(7,b.alt*.6,su(k)),le(z2-2,z2,k));if(Math.random()<.5)part(g.position.x,g.position.y,g.position.z,{f:1,ad:.5,s:.2,c:'#ffe9a8',v:.6,vy:.3})});MAPA.c.remove(g);b.lampeja('#ffe9c0',.9);faisca(b,'#ffe2a0');som.cria(c.s);await pausa(.45);a.pose={ar:[-1.2,0,.5],al:[-1.2,0,-.5]};await Promise.all([anda(b,le(x2,x,.7),z+.05,3.6),...ex.map(q=>anda(q,q.x+1.1,q.z,2.4))]);for(let i=0;i<2;i++)await anima(.22,k=>{b.dy=Math.sin(k*PI)*.22});await lg;await fala(c.n,c.d);await cortina(1,.4);sai('rgA','rgB','rgC0','rgC1');MUNDO.semSeg=0};
 

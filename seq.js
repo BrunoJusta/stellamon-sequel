@@ -121,12 +121,11 @@ const SEQ=(()=>{
   await CENA(async()=>{const n=MUNDO.npc('fg0'),j=jus();n.a.vira(j.x,j.z);j.vira(n.a.x,n.a.z);
    await fala('',`${nm} has stopped. It\'s shaking. It doesn\'t know you.`);
    const q=await fala('','What will you do?',{esc:[`Call ${nm}`,'Step back']});if(q!=0)return;
-   await fala('Justa',`${nm}.`);await pausa(.6);som.cria(m.n);
-   for(let k=0;k<26;k++)part(n.a.x+(Math.random()-.5)*1.6,3+Math.random()*1.6,n.a.z+(Math.random()-.5)*1.6,{vy:-1.2,f:2.4,s:.16,c:'#fff6c0',v:1.6});
-   await legenda('Something small and bright drifted down out of the sky and settled on its back.',3600);som.fx('captou');
+   await S2.reencontro(n.a,m,0);
+   som.fx('captou');
    const c=cria(m.n,8,{iv:20,s:m.shiny?1:0,sx:m.sex||undefined,na:m.nature||undefined});if(m.nick)c.ap=m.nick;c.onde=m.caught||'';if(m.n===190&&m.mask)c.mascara=m.mask;J.dx[m.n]=2;
    (J.eq.length<6?J.eq:J.cx).push(c);f.fg0=3;MUNDO.tiraNpc('fg0');
-   await fala('',`${nm} remembers you. ${nm} came back.`);
+   await fala('',`${nm} came back.`);
    await fala('','It\'s weaker than it was. The rest will come back with time.');
    await fala('Justa','Come on. Let\'s go and show them.')});grava()};
  /* ---- ligar tudo ---- */

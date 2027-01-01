@@ -11,7 +11,7 @@ function troco(d){TROCOS.push(d);const R0=rngT(d.id),N=d.pernas||5,P=[[0,0]];let
  for(let i=0;i<N;i++){z-=14+Math.floor(R0()*7);P.push([x,z]);if(i<N-1){x+=s*(8+Math.floor(R0()*6));P.push([x,z]);s=-s}}
  const fim=P.at(-1),H=4.6,des=d.desvio&&{i:d.desvio.perna??2};
  if(des){const a=P[des.i*2-1]||P[1],lado=(P[des.i*2]?.[0]??a[0])>a[0]?-1:1;des.a=a;des.c=[a[0]+lado*19,a[1]+2];des.lado=lado}
- d._fim=fim;d._ent=[0,-1.2];d._sai=[fim[0],fim[1]+1.4];
+ d._P=P; d._fim=fim;d._ent=[0,-1.2];d._sai=[fim[0],fim[1]+1.4];
  MAPAS[d.id]=()=>{const R=rngT(d.id+'m'),o=typeof d.o=='function'?d.o():d.o,m=new Mapa(d.id,{nome:d.nome,mus:o.mus,luz:o.luz||'dia',cx:fim[0]/2,cz:fim[1]/2,base:d.base,sub:d.sub});m.fundo(...(o.fundo||[]));
   const C=curva([[0,6],...P,[fim[0],fim[1]-6]]),LIN=[C];for(const[x,z]of C)m.area(x,z,H);
   if(des){const[ax,az]=des.a,[cx_,cz_]=des.c,D=curva([[ax,az],[(ax+cx_)/2,az+des.lado*.0+1.6],[cx_,cz_]],2);LIN.push(D);for(const[x,z]of D)m.area(x,z,2.9);m.area(cx_,cz_,7)}
