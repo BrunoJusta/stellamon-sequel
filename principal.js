@@ -94,6 +94,6 @@ async function CENA(f){const fora=!CUT.on;if(fora){CUT.on=1;CUT.salta=0;MUNDO.tr
 const pausa=s=>CUT.salta?Promise.resolve():esp(s*1000);
 /* ciclo principal */
 let uT=0;function quadro(t){requestAnimationFrame(quadro);const dt=Math.min(.05,(t-uT)/1000||0);uT=t;if(!window.PARA)passoJ(dt)}
-function passoJ(dt,desenha=1){if(BAT&&OPC.bat)dt*=1.7;animaUp(dt);if(TIT)TIT.up(dt);else if(BAT)BAT.up(dt);else MUNDO.passo(dt);partUp(dt);vigia(dt);if(desenha){if(window.CINE)CINE();else ren.render(cena,lente)}}
+function passoJ(dt,desenha=1){if(BAT&&OPC.bat)dt*=1.7;animaUp(dt);if(TIT)TIT.up(dt);else if(BAT)BAT.up(dt);else MUNDO.passo(dt);partUp(dt);vigia(dt);if(desenha){if(window.CINE)CINE();else if(TIT?.cen)ren.render(TIT.cen,TIT.cam);else ren.render(cena,lente)}}
 let TIT=null;
 const anda=(...a)=>MUNDO.anda(...a);

@@ -1,6 +1,6 @@
-# Stellamon: Part Two
+# Stellamon: A Sky of Memories
 
-Sequela de Stellamon: The Missing Note, dez anos depois. Nome provisório.
+Sequela de Stellamon: The Missing Note, dez anos depois.
 
 A história vai da abertura em Verdana até à Liga e ao pós-jogo: oito ginásios, o Gerês, um pedaço da Galiza, a Quiet Room, a Elite Four e o André como campeão. Tem 18 Stellar Forms e uma criatura nova, a Nebulursa.
 
