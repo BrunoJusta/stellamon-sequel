@@ -12,7 +12,7 @@ function bairro(terra,d){d.id=terra+'_b';d.terra=terra;BAIRROS[terra]=d;
   m.placa(1.9,-3,d.placa);if(d.placa2)m.placa(-4.6,-13.4,d.placa2);
   (d.itens||[]).forEach(([k,q,esc],i)=>m.item([-7.6,7.8,-10.4,10.6][i%4],[-13.6,-13.4,-20.4,-20.6][i%4],k,q||1,esc||0));
   m.vai(-3.4,3.4,3.4,5.6,d.via||terra,d._volta[0],d._volta[1],d._volta[2]);m.mata(-30,-44,30,18,...(d.mata||[]));m.relva(...(d.relva||[3200]));m.sp=[0,-1.2];if(d.montes!==0)m.montes(d.montes,-48);return m.acaba()};
- GENTE[d.id]=()=>[pedido(d.id+'_q',d.q.id,d.q.n,-3.6,-14.6,.9,d.q),...d.gente.map((g,i)=>pes(d.id+'_p'+i,g[0],g[1],[4.2,-5.4,6.6][i],[-15.4,-20.4,-20.8][i],[-.8,.6,-.5][i],g[2]))]}
+ GENTE[d.id]=()=>[...(d.q?[pedido(d.id+'_q',d.q.id,d.q.n,-3.6,-14.6,.9,d.q)]:[]),...d.gente.map((g,i)=>pes(d.id+'_p'+i,g[0],g[1],[4.2,-5.4,6.6][i],[-15.4,-20.4,-20.8][i],[-.8,.6,-.5][i],g[2]))]}
 /* a ligação: antes de a mata da terra ser plantada, abre-se um caminho num lado sem saídas e põe-se lá a porta para o bairro */
 {const a0=Mapa.prototype.acaba;Mapa.prototype.acaba=function(...a){const d=BAIRROS[this.id];if(d&&!d.via&&!this._bairro){this._bairro=1;try{abreBairro(this,d)}catch(e){console.warn('bairro',this.id,e.message)}}return a0.apply(this,a)}}
 function abreBairro(m,d){const livreP=(x,z)=>m.livre(x,z)&&!(m.nada&&m.nada(x,z))&&!m.col.some(c=>c.h>.3&&(c.x0!=null?x>c.x0&&x<c.x1&&z>c.z0&&z<c.z1:Math.hypot(x-c.x,z-c.z)<c.r));

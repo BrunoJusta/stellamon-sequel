@@ -219,6 +219,9 @@ barcela:V(`913|Potter|Filomena's at the League. She sends the cracked ones back 
 914|Mr. Joaquim|You still walk like your father. Slowly, and into things.
 915|Tomás|I was her apprentice! I run the wheel now! It mostly runs me!
 916|Granny|Four hundred little clay birds, and each one whistles a bit flat. That's how you know they're ours.`),
+vianela_b:V(`916|Old Lady|That's your window, up there. It still sticks. I open it on Sundays, to remind it.
+912|Girl|My gran says you broke a lamp here with a ball. Ten years ago! It's FAMOUS!
+911|Boy|I'm going to have six Stellamon, and they're all going to sleep on my bed. My mum doesn't know yet.`),
 barcela_b:V(`914|Kiln Master|Never open it early. It's still thinking.
 912|Lass|I dropped a bowl and it didn't break. I'm a bit scared of it now.`),
 monsara:V(`914|River Guard|That's Galiza, across the water. Same rain. Different umbrella.
