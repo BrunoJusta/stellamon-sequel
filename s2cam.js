@@ -107,4 +107,7 @@ ev('monsara',D1,async()=>{await cena(async()=>{const o=await traz('c_o',916,'Old
 {const b=S2.X.vimara;S2.X.vimara=()=>[...(b?.()||[]),{k:'vimS',id:114,n:'Henrilord',x:0,z:.6,ry:0,esc:1.7,f:async()=>{const f=f_();if(!f.c_rei){f.c_rei=1;await fala('','Henrilord stands on the pedestal with its blade pointed at the ground. It has been practicing being a statue for seventy years.');som.cria(114);await fala('','One eye opens. It knows you. It winks, and goes back to work.');return grava()}await fala('','One eye opens, looks you over, and closes again. There\'s a little broom leaning against the back of the pedestal.')}}]}
 /* enquanto o acontecimento dura, a pessoa com quem se fala é só uma */
 for(const k in P){const g=GENTE[k];if(!g||!P[k].gente)continue;GENTE[k]=()=>{const L=g(),E=L.filter(n=>/^c_/.test(n.k));return E.length?L.filter(n=>!E.some(e=>e!==n&&mesmo(e.n.split(',')[0],e.id,n))):L}}
+/* quem entra num acontecimento tem sempre a mesma cara: na rua, na cena e no combate (sem sorteio de tom de pele) */
+{const CARA={luzia:'Boy|Net Mender|Rower|Visitor',mertela:'Old Lady|Whitewasher',obela:'Herald',alcoba:'Monk',piodela:'Weaver',trasmonte:'Little Careto',dourin:'Cooper',pinhela:'Train Driver',estela:'Old Lady',barcela:'Tomás',monsara:'Old Lady'};
+for(const k in CARA){const g=GENTE[k],R=new RegExp('^('+CARA[k]+')(,|$)');if(g)GENTE[k]=()=>g().map(n=>/^c_/.test(n.k)||R.test(n.n||'')?{...n,_v:1}:n)}}
 })();
