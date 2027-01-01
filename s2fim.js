@@ -1,6 +1,6 @@
 /* ---------- Stellamon: A Sky of Memories. A noite da Véspera ----------
    A cena final refeita como filme: a Rita e o André estão mesmo na sala, as luzes saem das prateleiras e formam a Nebulursa,
-   o combate tem duas metades, e depois as luzes voltam para casa. O Véspera deixa rever a noite depois de acabar. */
+   o combate tem duas metades, e depois as luzes voltam para casa. */
 (()=>{const S=S2,{traz,cena,sai,faisca,eqN,A,JS,MT,PV}=S.u,V3=(x,y,z)=>new T.Vector3(x,y,z),su=k=>k*k*(3-2*k),AM_=957;
 const ME=()=>J.mem?.hall||[],nm=m=>m.nick||B[m.n][0],F=S.filme={};
 /* ---- câmara de cinema: corta() muda de plano, move() leva a câmara, treme() abana ---- */
@@ -141,7 +141,5 @@ const regresso=async c=>{if(CUT.salta)return;if(typeof c.s=='string')c.s=+Object
  const a=(await MUNDO.poeNpc({k:'rgA',id:c.id,n:c.n,x,z,ry:PI/2,fixo:1,_cp:1,_v:1})).a,b=(await MUNDO.poeNpc({k:'rgB',id:c.s,n:c.nome,x:x2,z:z2,ry:.6,fixo:1,shiny:0})).a,ex=[];if(c.mais)for(const[i,d]of[[912,-1.1],[914,-2.2]].entries()){const[X,Z]=S.perto(x+d[1],z-1-i*.5,[[x,z],[x2,z2]]);ex.push((await MUNDO.poeNpc({k:'rgC'+i,id:d[0],n:'Trainer',x:X,z:Z,ry:PI/2,fixo:1,_v:1})).a)}
  const mx=(x+x2)/2,mz=(z+z2)/2,g=new T.Mesh(new T.SphereGeometry(.1,12,9),new T.MeshBasicMaterial({color:'#fff3c8'})),l=new T.PointLight('#ffe2a0',9,7,1.5);g.add(l);g.position.set(x2-1,8,z2-2);MAPA.c.add(g);const e=PE?6.2:4.9;F.corta([mx+.9,1.5,mz+e],[mx,1.5,mz],36);F.move([mx+.3,1.25,mz+e*.84],[mx,.85,mz],33,5.5);await cortina(0,.5);const lg=legenda(c.t,4300);await anima(2.3,k=>{g.position.set(le(x2-1,x2,k),le(7,b.alt*.6,su(k)),le(z2-2,z2,k));if(Math.random()<.5)part(g.position.x,g.position.y,g.position.z,{f:1,ad:.5,s:.2,c:'#ffe9a8',v:.6,vy:.3})});MAPA.c.remove(g);b.lampeja('#ffe9c0',.9);faisca(b,'#ffe2a0');som.cria(c.s);await pausa(.45);a.pose={ar:[-1.2,0,.5],al:[-1.2,0,-.5]};await Promise.all([anda(b,le(x2,x,.7),z+.05,3.6),...ex.map(q=>anda(q,q.x+1.1,q.z,2.4))]);for(let i=0;i<2;i++)await anima(.22,k=>{b.dy=Math.sin(k*PI)*.22});await lg;await fala(c.n,c.d);await cortina(1,.4);sai('rgA','rgB','rgC0','rgC1');MUNDO.semSeg=0};
 
-/* ---- rever a noite, com a Véspera, depois de acabar ---- */
-const gq=GENTE.quieto;GENTE.quieto=()=>{const L_=gq();if(!f_().qui)return L_;return L_.map(n=>n.k!='amQ'?n:{...n,f:async()=>{const q=await fala('Véspera','I\'m putting names on the shelves. The right ones. Rita\'s got the book. It\'s going to take us years. Isn\'t that good?',{esc:['Remember that night','It is good']});if(q==0)await S.final({rever:1})}})};
 window.S2FIM={F};
 })();
