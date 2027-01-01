@@ -46,10 +46,10 @@ r9:T(`
 912|Lass Noa|I can hold my breath the whole way through a battle! Watch!|HAAAAH. Okay. I couldn't.|I saw purple. It was nice.`),
 r8:T(`
 908|Surfer Kai|The big waves come in winter. You'll do until then.|Wiped out. Classic.|Biggest one last year was as tall as the lighthouse. The lighthouse didn't like it.
-914|Pot Setter Simão|I put empty pots in the sea every morning. That's all faith is.|Empty pot.|One day something will be in there and I'll have no idea what to do.
+914|Pot Setter Simão|I put empty pots in the sea every morning. My wife calls it a hobby.|Empty pot.|One day something will be in there and I'll have no idea what to do.
 913|Kite Maker Aida|This one has a face on it. It looks a bit like you when you lose.|I'll have to redraw it.|It looks like me now. Fair is fair.
 907|Snuffer|Do you know what they do when you don't come back? They sit by the door. All of them. The same way.|Then come back. That's what you're going to say, isn't it?|Some of us can't come back. Did you think of that?
-916|Granny Hermínia|I wave at every boat. I don't know anyone on them. That isn't the point.|I'll wave at you too.|They always wave back. Every single one.
+916|Granny Hermínia|I wave at every boat. I don\'t know anyone on them.|I'll wave at you too.|They always wave back. Every single one.
 911|Youngster Duarte|I'm going to jump off the BIG rock! After this! Unless I win, then I have to go home!|Big rock it is.|I looked over the edge. I'm going home.`),
 r7:T(`
 915|Botanist Eulália|Nine kinds of fern and you've stepped on six of them.|Now it's seven.|The purple ones hum if you're nice to them. I'm rarely nice to them.
@@ -100,7 +100,7 @@ ge:T(`
 908|Hiker Ramiro|My map says there's nothing here. I love that about it.|I'll draw you on it.|A dragon, a waterfall and you. Now it's a proper map.`),
 ga:T(`
 908|Pilgrim Uxía|Eight hundred kilometres in these shoes, and they've only got worse.|Eight hundred and one.|My feet and I will be talking about this for years.
-914|Bagpiper Brais|I'll play you in, I'll play you out! Same song both times!|That was the sad version.|It's the same song. You just heard it differently.
+914|Bagpiper Brais|I'll play you in, I'll play you out! Same song both times!|That was the sad version.|It\'s the same song. I was walking slower.
 913|Shell Seller Sabela|Everyone takes a shell home. Nobody asks the shell.|It says you win.|It says that to everybody.
 911|Youngster Antón|My gran says there's a line of lights that walks at night! I'm not scared! Are you?|I'm a bit scared.|You hold the candle, then you can't put it down. That's what gran says. Don't take any candles.
 907|Snuffer|I came all this way so that mine would forget me. It got here before I did. It was waiting at the gate.|What was I supposed to do? It was wagging.|It's asleep on my coat. I haven't told her.
@@ -159,7 +159,7 @@ obela_b:V(`914|Wall Painter|Blue at the bottom, white on top. If you do it the o
 915|Student|I count the stones. There's one missing. I think I'm standing on it.`),
 alcoba:V(`913|Cook|Two swords on the wall, two plates on the table. He eats nothing and she leaves the crust.
 914|Monk|They haven't been apart in ten years. Whatever is taking the lights, it hasn't dared to come in here.
-916|Old Lady|Ghosts don't forget. That's the whole trouble with them. And the whole point.
+916|Old Lady|Six hundred years, and he still holds the gate for her. My husband managed a fortnight.
 912|Girl|I leave them a rose every Friday! On Saturday it's in water!`),
 ondaria:V(`914|Fisherman|The waves are the same height. It's me who's shorter.
 913|Dried Fish Seller|Seven skirts. I'm wearing nine. It's a cold year.
@@ -188,7 +188,7 @@ monte_b:V(`914|Shepherd|My lad's gone to the city. His Stellamon stayed. It sits
 913|Spinner|You could hear them at night, from that house. They never barked or cried. They just breathed, all together, facing the door.`),
 trasmonte:V(`914|Mask Carver|Caetano retired. He says so every year. Then he hears a cowbell and he's off.
 911|Little Careto|I'm in the parade this year! I'm the BACK HALF!
-916|Granny|A mask doesn't hide who you are. It hides who you were this morning.
+916|Granny|I\'ve worn this mask for forty years. The baker still thinks I\'m my sister.
 913|Baker|If the ground shakes, it's a dance. If it shakes twice, it's lunch.`),
 trasmonte_b:V(`914|Bell Maker|Every bell has a name. I'm not telling you which one's named after me.
 915|Apprentice|I tuned this one by ear. The ear's still ringing.`),
@@ -197,7 +197,7 @@ vimara:V(`914|Stonecutter|The king's still on his pedestal. He's put on weight. 
 911|Boy|There's a gym in the CASTLE now! With ARMOUR! And one of them BLINKS!
 914|Castle Guard|The Captain's inside. She took the armour off for her wedding. Once.`),
 dourin:V(`913|Grape Picker|Ferreirinha doesn't battle any more. She says the vines are winning.
-914|Cooper|A barrel's only planks that learned to hold on to each other.
+914|Cooper|Ferreirinha sleeps on that one. I\'ve stopped asking for it back.
 916|Old Lady|You trod our grapes the year the star broke. It's a very odd wine. Everybody who drinks it hums.`),
 dourin_b:V(`914|Quinta Keeper|The house is for sale. The Stellamon in the yard isn't. It's waiting for the family. I bring it soup.
 912|Girl|I sit with it after school. We wait together. It's not so bad with two.`),

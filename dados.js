@@ -365,7 +365,7 @@ const CANTA={folha:t=>t.includes('Grass')||t.includes('Bug'),lama:t=>t.includes(
 const EST={que:['Burned','#f4511e','flame'],ven:['Poisoned','#9048b8','flask'],par:['Paralyzed','#e0a50c','lightning'],son:['Asleep','#6c86a6','moon'],gel:['Frozen','#3fb0cc','snowflake']};
 const rnd1=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),NAT=['at','de','sa','sd','ve'],NM={at:'Attack',de:'Defense',sa:'Sp. Atk',sd:'Sp. Def',ve:'Speed'};
 const xpN=l=>Math.round(.82*l**3);
-const conta=(m)=>{const b=B[m.n][2],i=m.iv,f=(q,k)=>Math.floor((2*b[k]+i[k])*m.l/100),n=(s,v)=>Math.floor(v*(m.na?.[0]==s?1.1:m.na?.[1]==s?.9:1));return{hp:f(0,0)+m.l+10,at:n('at',f(0,1)+5),de:n('de',f(0,2)+5),sa:n('sa',f(0,3)+5),sd:n('sd',f(0,4)+5),ve:n('ve',f(0,5)+5)}};
+const conta=(m)=>{const b=B[m.n][2],i=m.iv,f=(q,k)=>Math.floor((2*b[k]+i[k])*m.l/100),n=(s,v)=>Math.floor(v*(m.na?.[0]==s?1.1:m.na?.[1]==s?.9:1));return{hp:Math.round((f(0,0)+m.l+10)*(m.pvx||1)),at:n('at',f(0,1)+5),de:n('de',f(0,2)+5),sa:n('sa',f(0,3)+5),sd:n('sd',f(0,4)+5),ve:n('ve',f(0,5)+5)}};
 /* género: 'm' ou 'f', metade para cada lado. as seis lendas não têm. Louratag, Oriiduck e Woofin têm forma própria de fêmea, no desenho e no modelo.
    NOM dá a alcunha ou o nome da espécie. SV junta shiny (bit 1) e forma de fêmea (bit 2) num só número, que é o que os desenhos e os modelos recebem */
 const SEMSX=new Set([146,147,148,149,150,151]),FEMF={15:1,22:1,87:1},SXFIXO={195:'f',196:'m'},sexoDe=n=>SEMSX.has(n)?null:SXFIXO[n]||(Math.random()<.5?'m':'f'),

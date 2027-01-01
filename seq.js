@@ -62,8 +62,8 @@ const SEQ=(()=>{
    const at=[];for(let i=0;i<H_.length;i++){const m=H_[i],[x,z]=LUG[i];const n=await MUNDO.poeNpc({k:'h'+i,id:m.n,n:nomeM(m),x,z,ry:Math.atan2(j.x-x,j.z-z),shiny:svM(m)});at.push(n.a)}
    await cortina(0,.8);
    await legenda('Verdana Island. Ten years after the song came back.',3000);
-   await legenda('Justa gave the title away, bought a small house by the water, and brought six old friends with him.',4200);
-   await legenda('That night, somebody came ashore without a boat.',3000);
+   await legenda('Justa gave the title away and bought a small house by the water with Rita, his girlfriend. Six old friends moved in with them.',4800);
+   await legenda('One night, while Rita was on the mainland arguing with a library, somebody came ashore without a boat.',4200);
    const v=await MUNDO.poeNpc({k:'vil',id:907,n:'???',x:0,z:17.6,ry:PI});som.toca('ordem');
    await anda(v.a,-6.4,12.6,2.2);v.a.vira(j.x,j.z);j.vira(v.a.x,v.a.z);for(const a of at)a.vira(v.a.x,v.a.z);
    await fala('???','Six lights, all in one garden. You made this easy.');
@@ -82,7 +82,7 @@ const SEQ=(()=>{
    await cortina(0,.8);
    await legenda('By morning the garden was empty. A boat came in from the mainland.',3600);
    await Promise.all([anda(r.a,-12.6,12.6,4),anda(a.a,-14.9,12.7,4)]);r.a.vira(j.x,j.z);a.a.vira(j.x,j.z);
-   await fala('Rita','Justa! We came as soon as we heard. Half of Stella saw lights crossing the sea last night.');
+   await fala('Rita','Justa! Are you hurt? Look at me. Are you HURT?');await fala('Justa','I\'m fine. They\'re gone, Rita. All six.');if(!TESTE)await S2.abraco(j,r.a,2);await fala('Rita','I\'ve got you. Half of Stella saw lights crossing the sea last night, and I knew it was our house. I ran for the boat in my socks.');
    await fala('André','Mine are fine. I counted. Twice. Then I counted yours, and that went much quicker.');
    await fala('Rita','André.');
    await fala('André','Sorry. That was the Champion talking. He\'s terrible.');
@@ -102,8 +102,8 @@ const SEQ=(()=>{
    f.s2a=1;MUNDO.tiraNpc(n==127?'c109':'c127');MUNDO.tiraNpc('r');MUNDO.tiraNpc('an');await MUNDO.refaz()})};
  /* ---- Verdana, dez anos depois ---- */
  S.gente=()=>{const f=f_(),o=[];if(!f.s2a)return o;const outra=f.cria==127?109:127;
-  o.push(pes('s2r',903,'Rita',-12.6,12.6,.5,async()=>{await fala('Rita',(f.fg0||0)>=3?'It came back? It really came back! Then the others can, too.':'Levada Walk starts east of town, and Terrace Road is past it. Go on. I\'ll keep the kettle warm.')}));
-  o.push(pes('s2a',901,'André',-14.9,12.7,-.4,async()=>{await fala('André',(f.fg0||0)>=3?'One down. I\'d say five to go, but I\'m not counting. I\'m counting.':'I have a League to run and I\'m standing in your garden. That\'s friendship. Remember it.')}));
+  o.push(pes('s2r',903,'Rita',-12.6,12.6,.5,async()=>{await fala('Rita',(f.fg0||0)>=3?'It came back? It really came back! Then the others can, too.':'Levada Walk starts east of town, and Terrace Road is past it. Go on, love. I\'ll keep the kettle warm.')}));
+  o.push(pes('s2a',901,'André',-14.9,12.7,-.4,async()=>{await fala('André',(f.fg0||0)>=3?'One down. I\'d say five to go, but I\'m not counting. I\'m counting.':'I have a League to run and I\'m standing in your garden, watching you two hold hands. That\'s friendship. Remember it.')}));
   o.push({k:'s2c',id:outra,n:B[outra][0],x:outra==127?-15.9:-11.6,z:12,ry:outra==127?.6:-.6,f:async()=>{som.cria(outra);await fala('',`${B[outra][0]} is waiting for somebody. It doesn't know who yet.`)}});
   o.push(pes('s2b',914,'Boatman',-3.2,14.4,1,'No crossings today. Not with lights walking on the water at night. Ask me again when the sea makes sense.'));
   o.push(pes('s2h',913,'Hotel Director',3.4,-6.4,-.8,'Ten years of fashion shows and not one lost bag. I almost miss the panic. Almost.'));
@@ -119,7 +119,7 @@ const SEQ=(()=>{
   anda(n.a,x,z,7).then(()=>{f.fg0=e;n.x=x;n.z=z;n.a.vira(j.x,j.z);FG.ocup=0;aviso(e<2?`${nomeM(m)} ran further up the road`:`${nomeM(m)} has nowhere left to run`,'sim',2600);grava()})};
  S.chama=async()=>{const f=f_(),m=J.mem.hall[0],nm=nomeM(m);if((f.fg0||0)<2)return;
   await CENA(async()=>{const n=MUNDO.npc('fg0'),j=jus();n.a.vira(j.x,j.z);j.vira(n.a.x,n.a.z);
-   await fala('',`${nm} has stopped. It is shaking. It does not know you.`);
+   await fala('',`${nm} has stopped. It\'s shaking. It doesn\'t know you.`);
    const q=await fala('','What will you do?',{esc:[`Call ${nm}`,'Step back']});if(q!=0)return;
    await fala('Justa',`${nm}.`);await pausa(.6);som.cria(m.n);
    for(let k=0;k<26;k++)part(n.a.x+(Math.random()-.5)*1.6,3+Math.random()*1.6,n.a.z+(Math.random()-.5)*1.6,{vy:-1.2,f:2.4,s:.16,c:'#fff6c0',v:1.6});
@@ -127,7 +127,7 @@ const SEQ=(()=>{
    const c=cria(m.n,8,{iv:20,s:m.shiny?1:0,sx:m.sex||undefined,na:m.nature||undefined});if(m.nick)c.ap=m.nick;c.onde=m.caught||'';if(m.n===190&&m.mask)c.mascara=m.mask;J.dx[m.n]=2;
    (J.eq.length<6?J.eq:J.cx).push(c);f.fg0=3;MUNDO.tiraNpc('fg0');
    await fala('',`${nm} remembers you. ${nm} came back.`);
-   await fala('','It is weaker than it was. The rest will come back with time.');
+   await fala('','It\'s weaker than it was. The rest will come back with time.');
    await fala('Justa','Come on. Let\'s go and show them.')});grava()};
  /* ---- ligar tudo ---- */
  S.liga=()=>{S.nivela();
