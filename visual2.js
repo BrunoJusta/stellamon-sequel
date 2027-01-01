@@ -105,7 +105,7 @@ const passa=(m,dst)=>{mq.material=m;ren.setRenderTarget(dst);R0(sq,cq)};
 let TIPO,semPos=false,brilho=!LEVE,tU=0,tS=0,tN=0;
 function desenha(s,c){prepara();U.t.value=U3.t.value;{const j=typeof MUNDO!='undefined'&&MUNDO.jg;if(j&&!(typeof BAT!='undefined'&&BAT))U.j.value.set(j.x,j.z,0,0);else U.j.value.set(0,-999,0,0)}
  /* telemóvel: se não acompanhar, primeiro tira o brilho, depois o pós-processamento todo */
- if(LEVE){const a=performance.now(),d=a-tU;tU=a;if(d<250){tS+=d;if(++tN>=150){const m=tS/tN;tS=tN=0;if(m>42&&!semPos)semPos=true}}}
+ if(LEVE&&!s.userData.pos){const a=performance.now(),d=a-tU;tU=a;if(d<250){tS+=d;if(++tN>=150){const m=tS/tN;tS=tN=0;if(m>42&&!semPos)semPos=true}}}
  if(semPos){ren.setRenderTarget(null);return R0(s,c)}
  alvos();
  if(StellaLuz.contacto){
@@ -114,7 +114,7 @@ function desenha(s,c){prepara();U.t.value=U3.t.value;{const j=typeof MUNDO!='und
    mC.uniforms.proj.value.set(c.near,c.far,a[0]*.5,a[5]*.5);
  }
  ren.setRenderTarget(rt);R0(s,c);
- if(!brilho){mC.uniforms.tS.value=rt.texture;mC.uniforms.tB.value=preto;mC.uniforms.ex.value=ren.toneMappingExposure*EX;mC.uniforms.noite.value=U.n.w;return passa(mC,null)}
+ if(!brilho&&!s.userData.pos){mC.uniforms.tS.value=rt.texture;mC.uniforms.tB.value=preto;mC.uniforms.ex.value=ren.toneMappingExposure*EX;mC.uniforms.noite.value=U.n.w;return passa(mC,null)}
  mB.uniforms.tS.value=rt.texture;mB.uniforms.px.value.set(1/W,1/H);passa(mB,b0);
  mG.uniforms.tS.value=b0.texture;mG.uniforms.d.value.set(2/W,0);passa(mG,b1);
  mG.uniforms.tS.value=b1.texture;mG.uniforms.d.value.set(0,4/H);passa(mG,b2);
@@ -185,7 +185,7 @@ function liga(){pos();{const gl=ren.getContext();TIPO=ren.capabilities.isWebGL2&
    g.computeVertexNormals();const q=g.attributes.position,n=g.attributes.normal;for(let j=0;j<q.count;j+=3){const ym=(q.getY(j)+q.getY(j+1)+q.getY(j+2))/3,t=ym/H,inc=n.getY(j);k.copy(a).offsetHSL(0,.12,-.04).multiplyScalar(.74+.4*t);if(neve)k.lerp(br,Math.min(1,Math.max(0,(t-.45)*2.2)));else{k.lerp(cl,Math.max(0,t-.55)*.5);if(H>10&&inc<.55)k.lerp(rc,Math.min(.4,Math.max(0,(t-.68)*2)))}
     for(let e=0;e<3;e++){P.push(q.getX(j+e)+x,q.getY(j+e)-1,q.getZ(j+e)+z);K.push(k.r,k.g,k.b)}}}
   const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(K,3));g.computeVertexNormals();const mt=new T.MeshStandardMaterial({vertexColors:true,roughness:1,envMapIntensity:.25,fog:false});defM(mt,'V2_MONTE');const m=new T.Mesh(g,mt);m.receiveShadow=false;m.castShadow=false;m.userData.vivo=1;this.g.add(m);return this};
-R0=ren.render.bind(ren);ren.render=(s,c)=>s===cena&&!ren.getRenderTarget()?desenha(s,c):R0(s,c);
+R0=ren.render.bind(ren);ren.render=(s,c)=>(s===cena||s.userData.pos)&&!ren.getRenderTarget()?desenha(s,c):R0(s,c);
  const ceu0=ceu;ceu=function(n){ceu0(n);const C=CEUS[n],fora=n!='dentro',noite=n=='noite'||n=='abismo'||n=='sonho';
   sol.intensity=C[5]*(noite?.8:1.22);
   if(StellaLuz.ativo&&n==='tarde'){sol.color.set('#ffddac');sol.intensity=3.15;hemi.color.set('#9dcaff');cena.fog.color.set('#ffb68f')}hemi.color.lerp(new T.Color(C[0]),.45);hemi.groundColor.set(noite?'#3a4660':'#b39a7c');hemi.intensity=C[7]*(noite?.55:.9);
