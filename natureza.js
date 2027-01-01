@@ -33,6 +33,7 @@ const Natureza=(()=>{
    if(!lista.length){g.dispose();return}
    const mat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.96});
    if(ventoLeve)vento(mat,.028);
+   tapa(mat);// as rochas e os tufos também se afastam quando tapam o jogador ou um plano de filme
    const im=new T.InstancedMesh(g,mat,lista.length),matriz=new T.Matrix4(),esc=new T.Vector3();
    lista.forEach(([x,y,z,a,w,h,d],i)=>{
      matriz.makeRotationY(a).scale(esc.set(w,h,d)).setPosition(x,y,z);
