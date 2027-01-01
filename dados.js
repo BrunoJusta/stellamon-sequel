@@ -85,7 +85,7 @@ piscadela:['Wink','Fairy','e',40,100,30,{},'It charms you, and then it hurts.'],
 namoro:['Smooch','Fairy','e',50,100,10,{suga:.75},'Restores HP equal to most of the damage dealt.'],
 romaria:['Festival Lights','Fairy','e',90,100,10,{al:['at',-1,30]},'Dazzling lights from a village party.'],
 turra:['Friendly Headbutt','Fairy','f',75,90,10,{al:['at',-1,10]},'It looks like love. It isn\'t.'],
-/* golpes de sonho do Napanda: só saem enquanto dorme, não gastam PP e não ocupam lugar nos quatro golpes */
+/* golpes de sonho do Napanda: ocupam três dos quatro lugares e só saem enquanto dorme */
 sonhoFogo:['Fever Dream','Fire','e',100,100,10,{sonho:1,st:['que',20]},'A dream so hot that it may leave a burn.'],
 sonhoFada:['Cradle Song','Fairy','e',90,100,10,{sonho:1,suga:.33},'Restores HP equal to a third of the damage dealt.'],
 sonhoMedo:['Night Terror','Ghost','e',100,100,10,{sonho:1,al:['sd',-1,30]},'A nightmare that may lower Sp. Def.'],
@@ -321,12 +321,16 @@ const B={
 200:['Rendaranha',['Bug'],[75,95,125,60,85,50],60,168,'careta','couraca']};
 const LIN=[[1,2,3],[4,5,6],[7,8,9],[10,11,12],[13,14,15],[16,17,18],[19,20],[21,22],[23,24],[26,27],[28,29],[30,31],[32,33],[34,35],[36,37],[38,39],[38,40],[41,42],[43,44],[45,46],[47,48],[47,49],[50,51],[52,53],[54,55],[56,57],[58,59],[61,62],[64,65],[68,69],[70,71],[72,73],[74,75],[76,77,78],[79,80],[81,82],[83,84],[85,86,87],[88,89],[88,90],[93,94],[96,97],[98,99],[100,101],[102,103],[104,105],[106,107,108],[109,110],[111,112],[113,114],[115,116],[117,118],[119,120,121],[122,123],[127,128],[129,130],[137,138],[139,140],[141,142],[143,144,145],[152,153],[154,155],[156,157],[158,159],[173,174],[178,179],[180,181],[182,183],[184,185],[188,189],[191,192],[197,198],[199,200]],EVO={},EVO2={},FASE={};
 LIN.forEach(l=>l.forEach((n,i)=>{FASE[n]=i;if(l[i+1])(EVO[n]?EVO2:EVO)[n]=[l[i+1],l.length==3?(l[0]==10?[8,14]:l[0]==16?[14,30]:l[0]==119?[15,30]:l[0]==13?[9,15]:l[0]==143?[28,46]:[16,34])[i]:18+(n%5)]}));
-/* o Napanda acordado só sabe golpes fracos: os fortes ficam para os sonhos */
+/* o Napanda acordado só tem um golpe, e fraco: os fortes ficam para os sonhos */
 const SONHOS={189:['sonhoFogo','sonhoFada','sonhoMedo']},ACORDADO={189:[[1,'encontrao'],[3,'careta'],[5,'fagulha'],[10,'calma'],[13,'palpite'],[32,'piscadela']]},forte=(n,k)=>!!SONHOS[n]&&G[k][2]!='s'&&G[k][3]>60;
-/* tira os golpes fortes a quem já os tinha (gravações antigas, ou o Napuff ao evoluir) e devolve os nomes */
-const soFracos=m=>{if(!SONHOS[m.n])return[];const f=m.g.filter(g=>forte(m.n,g.k));if(!f.length)return[];m.g=m.g.filter(g=>!forte(m.n,g.k));for(const[l,k]of[...ACORDADO[m.n]].reverse())if(m.g.length<4&&l<=m.l&&!m.g.some(g=>g.k==k))m.g.push({k,pp:G[k][5]});return f.map(g=>G[g.k][0])};
+/* os quatro lugares do Napanda: um golpe fraco para quando está acordado e os três de sonho, que só funcionam a dormir.
+   acerta gravações antigas e quem evolui, e devolve os nomes dos que saem (ficam guardados em m.gv) */
+const ehSonho=k=>!!G[k]?.[6]?.sonho;
+const umAcordado=(n,L)=>{const v=k=>G[k][3]*(B[n][1].includes(G[k][1])?1.5:1);return L.filter(k=>G[k]&&!forte(n,k)).sort((a,b)=>v(b)-v(a))[0]||'encontrao'};
+const soFracos=m=>{const S_=SONHOS[m.n];if(!S_)return[];const a=m.g.filter(g=>!ehSonho(g.k));if(m.g.length==4&&a.length==1&&a[0]==m.g[0]&&!forte(m.n,a[0].k))return[];
+ const k=umAcordado(m.n,a.map(g=>g.k)),de=q=>m.g.find(g=>g.k==q)||{k:q,pp:G[q][5]},fora=a.filter(g=>g.k!=k);if(fora.length)m.gv=fora.map(g=>g.k);m.g=[de(k),...S_.map(de)];return fora.map(g=>G[g.k][0])};
 const aprende=n=>{if(n>300&&n<520)n-=300;if(ACORDADO[n])return ACORDADO[n];const b=B[n],fs=b[2][1]>=b[2][3]?1:2,o=[];for(const t of b[1])for(const l of AP[t])o.push([l[0],l[fs]]);if(!b[1].includes('Normal'))o.push([1,'encontrao']);o.push([3,b[5]],[10,b[6]]);const v={};return o.sort((a,c)=>a[0]-c[0]).filter(q=>!v[q[1]]&&(v[q[1]]=1))};
-const golpesDe=(n,l)=>{const a=aprende(n).filter(q=>q[0]<=l).map(q=>q[1]);return a.slice(-4)};
+const golpesDe=(n,l)=>{const a=aprende(n).filter(q=>q[0]<=l).map(q=>q[1]);return SONHOS[n]?[umAcordado(n,a),...SONHOS[n]]:a.slice(-4)};
 EVO[173]=[174,55];EVO[188]=[189,28];EVO[191]=[192,30];EVO[197]=[198,32];EVO[199]=[200,28];
 /* itens: nome, ícone, bolso, preço, descrição, efeito */
 const IT={
@@ -373,6 +377,6 @@ const SEMSX=new Set([146,147,148,149,150,151]),FEMF={15:1,22:1,87:1},SXFIXO={195
  SXI=(m,st='')=>m&&m.sx?`<span role="img" aria-label="${m.sx=='f'?'female':'male'}" style="display:inline-grid;place-items:center;width:.86em;height:.86em;border-radius:50%;background:#fff;vertical-align:-.08em;margin-left:.3em;flex:none;${st}"><svg aria-hidden="true" width="72%" height="72%" viewBox="0 0 256 256" fill="${m.sx=='f'?'#e0457a':'#2f7fe0'}">${IC[m.sx=='f'?'gender-female':'gender-male']}</svg></span>`:'',
  SEG=(m,st='')=>m&&m.seg&&IT[m.seg]?`<span role="img" aria-label="holding ${IT[m.seg][0]}" style="display:inline-block;width:1em;height:1em;vertical-align:-.14em;margin-left:.3em;flex:none;${st}">${ph(IT[m.seg][1],'100%','#fff','width:100%;height:100%')}</span>`:'',
  SEXA=j=>{for(const m of[...(j.eq||[]),...(j.cx||[])])if(m){if(m.sx===undefined)m.sx=sexoDe(m.n);soFracos(m)}};let LUTA=0;
-const cria=(n,l,o={})=>{const m={id:Math.random().toString(36).slice(2,9),n,l,s:o.s??+(Math.random()<1/1500),iv:[0,0,0,0,0,0].map(()=>o.iv??rnd1(0,31)),na:o.na??[NAT[rnd1(0,4)],NAT[rnd1(0,4)]],xp:xpN(l),g:(o.g||golpesDe(n,l)).map(k=>({k,pp:G[k][5]})),st:null,seg:o.seg||null,onde:o.onde||'',sx:o.sx!==undefined?o.sx:sexoDe(n)};if(m.na[0]==m.na[1])m.na=null;m.hp=conta(m).hp;return m};
+const cria=(n,l,o={})=>{const m={id:Math.random().toString(36).slice(2,9),n,l,s:o.s??+(Math.random()<1/1500),iv:[0,0,0,0,0,0].map(()=>o.iv??rnd1(0,31)),na:o.na??[NAT[rnd1(0,4)],NAT[rnd1(0,4)]],xp:xpN(l),g:(o.g||golpesDe(n,l)).map(k=>({k,pp:G[k][5]})),st:null,seg:o.seg||null,onde:o.onde||'',sx:o.sx!==undefined?o.sx:sexoDe(n)};if(m.na[0]==m.na[1])m.na=null;soFracos(m);m.hp=conta(m).hp;return m};
 /* montadas escolhidas pelo Bruno: t terra, a água, v voar */
 const MONTA={/* lista escolhida pelo Bruno; não acrescentar sem ele dizer. Fora: 2,5,24,27,162,140,174,69,75,71,166,118,123,90,99,49,48 */181:'t',155:'a',3:'t',128:'t',159:'t',137:'t',138:'t',39:'t',176:'t',177:'t',147:'t',146:'t',148:'t',6:'t',161:'t',9:'a',101:'a',104:'a',105:'a',175:'a',94:'a',40:'a',145:'v',150:'v',18:'v',37:'v',44:'v'};

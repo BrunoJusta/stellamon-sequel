@@ -6,16 +6,17 @@ Rock:['casca','Thick Shell','Super effective hits hurt it a little less.'],Steel
 Fighting:['folego','Second Wind','It gets a little energy back each turn when it is below half.'],Fairy:['sorte','Lucky Charm','It sometimes shakes off a status problem by itself.'],Psychic:['mente','Clear Mind','It cannot be confused or put to sleep.'],
 Ghost:['olhar','Cold Stare','When it comes in, the foe loses some Attack.'],Dark:['olhar','Cold Stare','When it comes in, the foe loses some Attack.'],Dragon:['orgulho','Pride','Its moves hit harder while it is at full energy.'],Normal:['teimoso','Stubborn','From full energy, it always survives one hit.']};
 const ESP_={190:['disfarce','Disguise','Its mask takes the first hit of the battle and breaks. That hit does no damage.'],
-189:['sonambulo','Sleepwalker','After each turn awake, it sleeps for three. Its strongest moves only work while it is asleep.']};globalThis.DSF=new Set();
+189:['sonambulo','Sleepwalker','Awake, it can only use one move. After each turn awake, it sleeps for three, and its three dream moves only work then.']};globalThis.DSF=new Set();
 const de=m=>ESP_[m.n>300?m.n-300:m.n]||T_[B[m.n][1][0]]||T_.Normal,k=s=>de(s.m)[0];
 const pp={brasa:'Fire',mare:'Water',raiz:'Grass',enxame:'Bug'};
 /* letras Z a subir enquanto dorme */
 let zT=null;const zMat=()=>{if(!zT){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.font='800 58px Outfit,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=9;x.strokeStyle='#14213a';x.strokeText('Z',32,35);x.fillStyle='#fff';x.fillText('Z',32,35);zT=new T.CanvasTexture(c);zT.colorSpace=T.SRGBColorSpace}return new T.SpriteMaterial({map:zT,transparent:true,depthWrite:false,toneMapped:false})};
 /* adormece ou acorda o modelo em campo */
 const deita=(s,on)=>{const A=s.at;if(!A)return;try{const g=geoDe(s.m.n,(s.m.s?1:0)|(on?2:0));A.geo=A.corpo.geometry=g}catch(e){}A.dorme=on?2:0;if(on&&!A.zz){A.zz=[0,1,2].map(i=>{const q=new T.Sprite(zMat());q.userData.f=i/3;A.o.add(q);return q})}else if(!on&&A.zz){for(const q of A.zz){A.o.remove(q);q.material.dispose()}A.zz=null}};
-return{de,k,deita,sonhos:m=>SONHOS[m.n]||null,
- /* golpes disponíveis agora: a dormir são os de sonho */
- golpes:s=>k(s)=='sonambulo'&&s.sn?SONHOS[s.m.n].map(q=>({k:q,pp:G[q][5],sonho:1})):s.m.g,
+return{de,k,deita,
+ /* o Napanda tem um golpe para acordado e três para a dormir: os outros ficam à espera */
+ pode:(s,g)=>k(s)!='sonambulo'||ehSonho(g.k)==!!s.sn,
+ golpes(s){return s.m.g.filter(g=>this.pode(s,g))},
  nome:m=>de(m)[1],txt:m=>de(m)[2],
  mult(s,a,g,crit,ef){let d=1;const h=k(s),v=k(a);if(pp[h]==g[1]&&s.m.hp<=s.C.hp/3)d*=1.5;if(h=='orgulho'&&s.m.hp>=s.C.hp)d*=1.1;if(v=='casca'&&ef>1)d*=.8;if(v=='firme'&&crit)d/=1.5;if(typeof CLIMA!='undefined'&&CLIMA.chuva){if(g[1]=='Water')d*=1.2;if(g[1]=='Fire')d*=.8}return d},
  imune(s,e){const h=k(s);return(h=='sonambulo'&&e=='son')||(h=='temperado'&&(e=='que'||e=='ven'))||(h=='mente'&&(e=='cnf'||e=='son'))},
