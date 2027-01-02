@@ -81,7 +81,7 @@ float fb(vec3 p){return nn3(p)*.52+nn3(p*2.1+3.1)*.27+nn3(p*4.3+7.7)*.14+nn3(p*8
   /* compila tudo antes de começar, para não engasgar a meio */
   for(const x of[A,B2])x.g.visible=true;try{ren.compile(cen,cam)}catch(e){}
   await new Promise(f=>setTimeout(f,30));document.body.append(d);document.body.classList.add('sfcena');som.duck(1);
-  const pe=(x,y,z)=>V3(x,y,z),cabY=(()=>{const R=RG[n],h=g0.boundingBox.max.y;return(n==201?h*.6:R?cl((R[2][0]+h)/2,h*.5,h*.93):h*.72)*eA})(),cabZ=g0.boundingBox.max.z*eA*.55,lar=cl(g0.boundingBox.max.z*eA-.35,0,1.3),AL=V3(),olh=V3(),c0=V3(0,H*.55,.1);
+  const pe=(x,y,z)=>V3(x,y,z),cabY=(()=>{const R=RG[n+300]||RG[n],h=g0.boundingBox.max.y;return(n==201?h*.6:R?cl((R[2][0]+h)/2,h*.5,h*.93):h*.72)*eA})(),cabZ=g0.boundingBox.max.z*eA*.55,lar=cl(g0.boundingBox.max.z*eA-.35,0,1.3),AL=V3(),olh=V3(),c0=V3(0,H*.55,.1);
   const DUR=10.4,som_=[[.02,'sfDesce'],[1.62,'sfToca'],[1.75,'sfSobe'],[4.62,'sfSuga'],[4.98,'sfCoro'],[6.0,'sfBum'],[6.9,'sfCoro2'],[8.35,'sfGrito'],[8.4,'explode']];let fei=0,T_=0,ua=performance.now(),fim=0,tre=0;
   const orb=(a,e,r,y,x=0)=>{cam.position.set(x+Math.sin(a)*Math.cos(e)*r,y+Math.sin(e)*r,Math.cos(a)*Math.cos(e)*r)};
   const passo=dt=>{const k=T_+=dt;t.value=k;const as=lente.aspect||1,pr=ren.getPixelRatio();cam.aspect=as;/* ao alto, a câmara abre para o corpo caber na largura */const ab=as<1?cl(1.28/Math.max(.42,as)*.62,1,1.75):1;let fov=36;
